@@ -11,20 +11,16 @@ if (nutMenu && danhSachMenu) {
 }
 
 
-var thongBao = 'Đây là giao diện mẫu, chức năng này chưa hoạt động.';
-
-document.querySelectorAll('[data-demo]').forEach(function (nut) {
-  nut.addEventListener('click', function (e) {
-    e.preventDefault();
-    alert(thongBao);
-  });
-});
-
-
-document.querySelectorAll('form.demo-form').forEach(function (bieuMau) {
+document.querySelectorAll('#form-lien-he').forEach(function (bieuMau) {
   bieuMau.addEventListener('submit', function (e) {
     e.preventDefault();
-    alert(thongBao);
+    if (!bieuMau.reportValidity()) return;
+    var ten = bieuMau.querySelector('[name="name"]').value.trim();
+    var email = bieuMau.querySelector('[name="email"]').value.trim();
+    var noiDung = bieuMau.querySelector('[name="message"]').value.trim();
+    var subject = encodeURIComponent('Tin nhắn từ ' + ten);
+    var body = encodeURIComponent('Họ tên: ' + ten + '\nEmail: ' + email + '\n\n' + noiDung);
+    location.href = 'mailto:khanhvu2040@gmail.com?subject=' + subject + '&body=' + body;
   });
 });
 function thongBaoLoi(o, noiDung) {
@@ -35,7 +31,6 @@ function thongBaoLoi(o, noiDung) {
   o.addEventListener('input', function () { o.setCustomValidity(''); });
 }
 
-// Số điện thoại: chỉ nhập số, đủ 10 số
 document.querySelectorAll('input[type="tel"]').forEach(function (o) {
   o.setAttribute('inputmode', 'numeric');
   o.setAttribute('pattern', '[0-9]{10}');
@@ -46,17 +41,30 @@ document.querySelectorAll('input[type="tel"]').forEach(function (o) {
   thongBaoLoi(o, 'Số điện thoại phải gồm đúng 10 chữ số.');
 });
 
-capNhatSoMon();
 // ===== Đơn món: lưu trong trình duyệt =====
 var KHOA_DON = 'luxdiamond-don-mon';
 var SO_LUONG_TOI_DA = 20;
 
 function docDon() {
-  try { return JSON.parse(localStorage.getItem(KHOA_DON)) || []; } catch (e) { return []; }
+  try {
+    var duLieu = localStorage.getItem(KHOA_DON);
+    if (duLieu === null) return [];
+    var danhSach = JSON.parse(duLieu);
+    if (!Array.isArray(danhSach)) throw new Error('Dữ liệu giỏ món không hợp lệ.');
+    return danhSach;
+  } catch (e) {
+    alert('Không thể đọc giỏ món trong trình duyệt. Hãy bật quyền lưu trữ và tải lại trang.');
+    throw e;
+  }
 }
 
 function luuDon(danhSach) {
-  try { localStorage.setItem(KHOA_DON, JSON.stringify(danhSach)); } catch (e) { /* trình duyệt chặn lưu trữ */ }
+  try {
+    localStorage.setItem(KHOA_DON, JSON.stringify(danhSach));
+  } catch (e) {
+    alert('Không thể lưu giỏ món trong trình duyệt. Hãy kiểm tra dung lượng lưu trữ.');
+    throw e;
+  }
 }
 
 function capNhatSoMon() {
@@ -68,25 +76,29 @@ function capNhatSoMon() {
   oSo.style.display = tong > 0 ? '' : 'none';
 }
 
-function themMon(ten, gia) {
+function themMon(ten, gia, id) {
   var danhSach = docDon();
-  var mon = danhSach.filter(function (m) { return m.ten === ten; })[0];
-  if (mon) mon.sl = Math.min(mon.sl + 1, SO_LUONG_TOI_DA);
-  else danhSach.push({ ten: ten, gia: gia, sl: 1 });
+  var mon = danhSach.filter(function (m) { return (id && m.id === id) || m.ten === ten; })[0];
+  if (mon) {
+    mon.id = id || mon.id;
+    mon.gia = gia;
+    mon.sl = Math.min(mon.sl + 1, SO_LUONG_TOI_DA);
+  }
+  else danhSach.push({ id: id, ten: ten, gia: gia, sl: 1 });
   luuDon(danhSach);
 }
 
-// Thêm nút "Thêm vào đơn" cho các món còn bán
 document.querySelectorAll('.dish-card:not(.sold-out) .dish-foot').forEach(function (chan) {
   var the = chan.closest('.dish-card');
   var ten = the.querySelector('h3').textContent;
   var gia = Number(chan.querySelector('.price').textContent.replace(/\D/g, ''));
+  var id = Number(the.dataset.id) || null;
   var nut = document.createElement('button');
   nut.type = 'button';
   nut.className = 'btn btn-sm';
   nut.textContent = 'Thêm vào đơn';
   nut.addEventListener('click', function () {
-    themMon(ten, gia);
+    themMon(ten, gia, id);
     capNhatSoMon();
     nut.textContent = 'Đã thêm ✓';
     setTimeout(function () { nut.textContent = 'Thêm vào đơn'; }, 1000);

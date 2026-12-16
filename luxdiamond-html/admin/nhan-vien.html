@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/auth.js"></script>
 </head>
 <body>
 <div class="admin">
@@ -35,25 +36,20 @@
   <div class="admin-main">
     <header class="admin-top">
       <button class="menu-toggle" type="button">Menu</button>
-      <span class="demo-chip">Giao diện mẫu · dữ liệu minh họa</span>
-      <span class="admin-user">Quản trị viên</span>
+      <span class="admin-user"></span>
     </header>
 
     <div class="admin-content">
       <section class="admin-section">
         <div class="admin-head">
           <div><h1>Nhân viên và phân quyền</h1><p>Quản lý tài khoản nội bộ và quyền truy cập.</p></div>
-        <div class="admin-actions"><button class="btn btn-sm" data-demo>Thêm nhân viên</button></div>
+        <div class="admin-actions"><span class="muted">Tạo tài khoản trước, sau đó gán vai trò Nhân viên tại đây.</span></div>
         </div>
 
         <div class="table-wrap">
           <table class="data-table">
             <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th></th></tr></thead>
-            <tbody>
-            <tr><td>Quản trị viên</td><td>admin@luxdiamond.example</td><td><span class="status tone-info">Quản trị viên</span></td><td><span class="status tone-ok">Đang hoạt động</span></td><td><span class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi vai trò</button><button class="btn btn-ghost btn-sm" data-demo>Khóa</button></span></td></tr>
-            <tr><td>Đặng Thanh Tùng</td><td>tung@luxdiamond.example</td><td><span class="status tone-warn">Nhân viên</span></td><td><span class="status tone-ok">Đang hoạt động</span></td><td><span class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi vai trò</button><button class="btn btn-ghost btn-sm" data-demo>Khóa</button></span></td></tr>
-            <tr><td>Hoàng Mai Chi</td><td>chi@luxdiamond.example</td><td><span class="status tone-warn">Nhân viên</span></td><td><span class="status tone-ok">Đang hoạt động</span></td><td><span class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi vai trò</button><button class="btn btn-ghost btn-sm" data-demo>Khóa</button></span></td></tr>
-            <tr><td>Bùi Đức Long</td><td>long@luxdiamond.example</td><td><span class="status tone-warn">Nhân viên</span></td><td><span class="status tone-muted">Đã khóa</span></td><td><span class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi vai trò</button><button class="btn btn-ghost btn-sm" data-demo>Khóa</button></span></td></tr>
+            <tbody id="ds-tai-khoan">
             </tbody>
           </table>
         </div>
@@ -78,5 +74,6 @@
   </div>
 </div>
 <script src="../js/main.js"></script>
+<script src="../js/phan-quyen.js"></script>
 </body>
 </html>

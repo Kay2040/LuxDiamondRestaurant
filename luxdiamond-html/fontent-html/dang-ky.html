@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/auth.js"></script>
 </head>
 <body>
 
@@ -35,14 +36,16 @@
   <main>
 
     <section class="section container auth">
-      <form class="card form-card demo-form">
+      <form id="form-dang-ky" class="card form-card">
         <p class="eyebrow dark">Tài khoản</p>
         <h1 class="page-title">Tạo tài khoản</h1>
-        <label class="field"><span>Họ và tên</span><input required placeholder="Nguyễn Văn A"></label>
-        <label class="field"><span>Email</span><input type="email" required placeholder="ban@example.com"></label>
-        <label class="field"><span>Số điện thoại</span><input type="tel" placeholder="0900 000 000"></label>
-        <label class="field"><span>Mật khẩu</span><input type="password" required><small>Tối thiểu 8 ký tự.</small></label>
-        <label class="field"><span>Nhập lại mật khẩu</span><input type="password" required></label>
+        <p id="dk-loi" class="notice error" style="display: none;"></p>
+        <label class="field"><span>Họ và tên</span><input id="dk-ten" required placeholder="Nguyễn Văn A"></label>
+        <label class="field"><span>Email</span><input id="dk-email" type="email" required placeholder="ban@example.com"></label>
+        <label class="field"><span>Số điện thoại</span><input id="dk-sdt" type="tel" placeholder="0900 000 000"></label>
+        <label class="field"><span>Ngày sinh</span><input id="dk-ngaysinh" type="date" required></label>
+        <label class="field"><span>Mật khẩu</span><input id="dk-mk" type="password" required><small>Tối thiểu 8 ký tự.</small></label>
+        <label class="field"><span>Nhập lại mật khẩu</span><input id="dk-mk2" type="password" required></label>
         <button class="btn" type="submit">Đăng ký</button>
         <p class="muted">Đã có tài khoản? <a href="dang-nhap.html" class="text-link">Đăng nhập</a></p>
       </form>
@@ -54,7 +57,7 @@
     <div class="container footer-grid">
       <div><p class="brand">LuxDiamond</p><p>Ẩm thực Tây đương đại</p></div>
       <div><p class="footer-title">Ghé thăm</p><p>STU, Phường Chánh Hưng</p><p>Mỗi ngày 10:00 – 22:00</p></div>
-      <div><p class="footer-title">Liên hệ</p><p>0944886356</p><p>khanhvu2040@gmail.com</p><p><a href="../admin/index.html" class="text-link light">Khu quản trị (giao diện mẫu)</a></p></div>
+      <div><p class="footer-title">Liên hệ</p><p>0944886356</p><p>khanhvu2040@gmail.com</p></div>
     </div>
     <p class="container copyright">© 2026 LuxDiamond. Đồ án thực tập chuyên ngành.</p>
   </footer>

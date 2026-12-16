@@ -1,4 +1,4 @@
-/* 1. Biến giao diện và thiết lập chung */
+
 :root {
   --cream: #f7f2e8;
   --card: #fffdf8;
@@ -23,10 +23,20 @@ html {
 
 body {
   margin: 0;
-  background: var(--cream);
+  background:
+    linear-gradient(rgba(247, 242, 232, .78), rgba(247, 242, 232, .78)),
+    url('../images/background.png') center / cover fixed no-repeat;
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.6;
+}
+
+.mock-bar {
+  padding: .55rem 1rem;
+  background: var(--forest);
+  color: var(--cream);
+  text-align: center;
+  font-size: .85rem;
 }
 
 h1,
@@ -68,7 +78,7 @@ img {
   outline-offset: 2px;
 }
 
-/* 2. Bố cục trang và tiêu đề */
+
 .container {
   width: min(1120px, 100% - 2rem);
   margin-inline: auto;
@@ -141,7 +151,7 @@ img {
   margin: 0;
 }
 
-/* 3. Nút bấm và liên kết */
+
 .btn {
   display: inline-block;
   padding: .7rem 1.4rem;
@@ -223,7 +233,7 @@ img {
   font-size: .85rem;
 }
 
-/* 4. Điều hướng và đầu trang */
+
 .site-header {
   position: sticky;
   top: 0;
@@ -312,9 +322,11 @@ img {
   cursor: pointer;
 }
 
-/* 5. Khu vực giới thiệu và lời kêu gọi */
+
 .hero {
-  background: radial-gradient(circle at 80% 20%, rgba(185,151,91,.28), transparent 45%), linear-gradient(160deg, #1d2b43, var(--forest) 60%);
+  background:
+    linear-gradient(160deg, rgba(29, 43, 67, .72), rgba(19, 28, 43, .86)),
+    url('../images/background.png') center / cover;
   color: #fff;
 }
 
@@ -408,7 +420,7 @@ img {
   color: rgba(255,255,255,.75);
 }
 
-/* 6. Thực đơn, thẻ món và bộ lọc */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -544,7 +556,7 @@ img {
   font: .95rem var(--sans);
 }
 
-/* 7. Thông báo, hộp thoại và số lượng */
+
 .notice {
   padding: 1rem 1.2rem;
   background: var(--card);
@@ -637,7 +649,7 @@ img {
   text-align: center;
 }
 
-/* 8. Giỏ món và chân trang */
+
 .cart-list {
   margin: 0 0 1.5rem;
   padding: 0;
@@ -707,7 +719,7 @@ img {
   font-size: .8rem;
 }
 
-/* 9. Biểu mẫu, đặt bàn và tài khoản */
+
 .form-card {
   display: flex;
   flex-direction: column;
@@ -825,7 +837,7 @@ img {
   margin-bottom: .5rem;
 }
 
-/* 10. Trạng thái đơn hàng và hồ sơ */
+
 .status {
   display: inline-block;
   padding: .15rem .65rem;
@@ -922,7 +934,7 @@ img {
   font: 600 1.8rem var(--serif);
 }
 
-/* 11. Giới thiệu và liên hệ */
+
 .value-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -971,7 +983,7 @@ img {
   color: var(--muted);
 }
 
-/* 12. Các bước đặt chỗ và chọn món */
+
 .wizard-steps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1149,7 +1161,7 @@ img {
   padding-left: 1.1rem;
 }
 
-/* 13. Biểu đồ và số liệu */
+
 .line-chart {
   width: 100%;
   height: auto;
@@ -1239,7 +1251,7 @@ details.panel summary {
   border-radius: 50%;
 }
 
-/* 14. Trang đơn món */
+
 .don-link {
   text-decoration: none;
 }
@@ -1281,7 +1293,7 @@ details.panel summary {
   align-items: center;
 }
 
-/* 15. Tương thích màn hình nhỏ và giảm chuyển động */
+
 @media (max-width: 860px) {
   .menu-toggle {
     display: block;
@@ -1404,7 +1416,7 @@ details.panel summary {
   }
 }
 
-/* 16. Tùy chỉnh luồng đặt món */
+
 .wizard-steps {
   grid-template-columns: none;
   grid-auto-flow: column;

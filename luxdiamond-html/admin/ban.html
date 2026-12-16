@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/auth.js"></script>
 </head>
 <body>
 <div class="admin">
@@ -35,7 +36,6 @@
   <div class="admin-main">
     <header class="admin-top">
       <button class="menu-toggle" type="button">Menu</button>
-      <span class="demo-chip">Giao diện mẫu · dữ liệu minh họa</span>
       <span class="admin-user">Quản trị viên</span>
     </header>
 
@@ -43,24 +43,30 @@
       <section class="admin-section">
         <div class="admin-head">
           <div><h1>Quản lý bàn</h1><p>Sơ đồ bàn theo trạng thái.</p></div>
-        <div class="admin-actions"><button class="btn btn-sm" data-demo>Thêm bàn</button></div>
         </div>
-
-        <div class="legend"><span><span class="status tone-ok">Trống</span> 3 bàn</span><span><span class="status tone-warn">Đang phục vụ</span> 3 bàn</span><span><span class="status tone-info">Đã đặt trước</span> 2 bàn</span></div>
-        <div class="table-grid">
-          <div class="table-card s-Available"><strong>T01</strong><span>2 chỗ · Trong nhà</span><span class="status tone-ok">Trống</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Occupied"><strong>T02</strong><span>2 chỗ · Trong nhà</span><span class="status tone-warn">Đang phục vụ</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Reserved"><strong>T03</strong><span>4 chỗ · Trong nhà</span><span class="status tone-info">Đã đặt trước</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Occupied"><strong>T04</strong><span>4 chỗ · Trong nhà</span><span class="status tone-warn">Đang phục vụ</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Occupied"><strong>T05</strong><span>6 chỗ · Trong nhà</span><span class="status tone-warn">Đang phục vụ</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Reserved"><strong>T06</strong><span>4 chỗ · Sân vườn</span><span class="status tone-info">Đã đặt trước</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Available"><strong>T07</strong><span>6 chỗ · Sân vườn</span><span class="status tone-ok">Trống</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
-          <div class="table-card s-Available"><strong>T08</strong><span>10 chỗ · Phòng riêng</span><span class="status tone-ok">Trống</span><div class="row-actions"><button class="btn btn-ghost btn-sm" data-demo>Đổi trạng thái</button></div></div>
+        <div class="admin-grid-2">
+          <form id="form-ban" class="panel form-card">
+            <h3 id="b-tieu-de">Thêm bàn</h3>
+            <p id="b-loi" class="notice error" style="display: none;"></p>
+            <label class="field"><span>Tên bàn</span><input id="b-ten" maxlength="20" required></label>
+            <label class="field"><span>Số chỗ</span><input id="b-socho" type="number" min="1" max="50" step="1" required></label>
+            <label class="field"><span>Khu vực</span><input id="b-khuvuc" maxlength="50" required></label>
+            <div class="row-actions">
+              <button id="b-luu" class="btn" type="submit">Thêm bàn</button>
+              <button id="b-huy" class="btn btn-ghost" type="button" style="display: none;">Hủy</button>
+            </div>
+          </form>
+          <div>
+            <div id="b-chu-thich" class="legend"></div>
+            <div id="b-luoi" class="table-grid"></div>
+          </div>
         </div>
       </section>
     </div>
   </div>
 </div>
 <script src="../js/main.js"></script>
+<script src="../js/du-lieu.js"></script>
+<script src="../js/quan-tri-ban.js"></script>
 </body>
 </html>

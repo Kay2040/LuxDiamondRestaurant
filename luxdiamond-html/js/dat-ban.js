@@ -1,148 +1,161 @@
-
-
-
 var bieuMau = document.getElementById('form-dat-ban');
 var cacBuoc = document.querySelectorAll('.buoc');
 var cacMucBuoc = document.querySelectorAll('.wizard-steps li');
-
-var buocHienTai = 1;
-var banDaChon = null;      
-var cachChonMon = 'sau';   
-
-
-function dinhDangTien(so) {
-  return so.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' ₫';
-}
-
-function laySoKhach() {
-  return Number(document.getElementById('so-khach').value);
-}
-
-
-function hienBuoc(so) {
-  buocHienTai = so;
-  cacBuoc.forEach(function (buoc) {
-    buoc.style.display = (buoc.id === 'buoc-' + so) ? 'block' : 'none';
-  });
-  cacMucBuoc.forEach(function (muc, i) {
-    if (i + 1 === so) muc.className = 'active';
-    else if (i + 1 < so) muc.className = 'done';
-    else muc.className = '';
-  });
-  if (so === 2) capNhatBan();
-  if (so === 3) taoTomTat();
-}
-
-
-function capNhatBan() {
-  document.querySelectorAll('.pick').forEach(function (nut) {
-    var daCoNguoiDat = nut.dataset.daDat === '1';
-    var khongDuCho = Number(nut.dataset.cho) < laySoKhach();
-    var ghiChu = nut.querySelector('small');
-
-    nut.disabled = daCoNguoiDat || khongDuCho;
-    if (!daCoNguoiDat) {
-      ghiChu.textContent = khongDuCho ? 'Không đủ chỗ cho ' + laySoKhach() + ' khách' : 'Còn trống';
-    }
-    
-    if (nut.disabled && banDaChon === nut) {
-      nut.classList.remove('on');
-      banDaChon = null;
-    }
-  });
-}
-
-
-document.querySelectorAll('[data-sang]').forEach(function (nut) {
-  nut.addEventListener('click', function () {
-    var dich = Number(nut.dataset.sang);
-
-    if (dich > buocHienTai) {
-      if (buocHienTai === 1 && (!bieuMau.reportValidity() || !gioHopLe())) return;
-      if (buocHienTai === 2 && banDaChon === null) {
-        alert('Vui lòng chọn một bàn.');
-        return;
-      }
-    }
-    hienBuoc(dich);
-  });
-});
-
-
-document.querySelectorAll('.chips button').forEach(function (nut) {
-  nut.addEventListener('click', function () {
-    document.querySelectorAll('.chips button').forEach(function (n) { n.classList.remove('on'); });
-    nut.classList.add('on');
-    document.querySelectorAll('.pick').forEach(function (ban) {
-      var hop = nut.dataset.kv === 'all' || ban.dataset.kv === nut.dataset.kv;
-      ban.style.display = hop ? '' : 'none';
-    });
-  });
-});
-
-
-document.querySelectorAll('.pick').forEach(function (nut) {
-  nut.addEventListener('click', function () {
-    document.querySelectorAll('.pick').forEach(function (n) { n.classList.remove('on'); });
-    nut.classList.add('on');
-    banDaChon = nut;
-  });
-});
-
-
-
-// Bước 3: xác nhận
-function taoTomTat() {
-  var ten = document.getElementById('ho-ten').value;
-  var sdt = document.getElementById('sdt').value;
-  document.getElementById('tt-khach').textContent = ten + ' · ' + sdt;
-  document.getElementById('tt-gio').textContent =
-    document.getElementById('gio').value + ' ngày ' + document.getElementById('ngay').value +
-    ' · ' + laySoKhach() + ' khách';
-  document.getElementById('tt-ban').textContent =
-    banDaChon ? banDaChon.dataset.ten + ' · ' + banDaChon.dataset.cho + ' chỗ · ' + banDaChon.dataset.kv : '';
-  document.getElementById('tt-ghichu').textContent = document.getElementById('ghi-chu').value || 'Không có';
-}
-
-document.getElementById('nut-xac-nhan').addEventListener('click', function () {
-  alert('Đây là giao diện mẫu, yêu cầu đặt bàn chưa được gửi đi.');
-});
-// Giới hạn ngày giờ: không chọn thời gian đã qua
 var oNgay = document.getElementById('ngay');
 var oGio = document.getElementById('gio');
+var buocHienTai = 1;
+var banDaChon = null;
+var danhSachBan = [];
 
-function layNgayHomNay() {
-  var h = new Date();
-  var thang = ('0' + (h.getMonth() + 1)).slice(-2);
-  var ngay = ('0' + h.getDate()).slice(-2);
-  return h.getFullYear() + '-' + thang + '-' + ngay;
+function laySoKhach() { return Number(document.getElementById('so-khach').value); }
+
+function ngayHomNay() {
+  var now = new Date();
+  return now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+}
+
+function ngayGioDaChon() {
+  return new Date(oNgay.value + 'T' + oGio.value);
 }
 
 function capNhatGio() {
-  var laHomNay = (oNgay.value === layNgayHomNay());
-  var bayGio = new Date();
-  var phutBayGio = bayGio.getHours() * 60 + bayGio.getMinutes();
-
-  Array.prototype.forEach.call(oGio.options, function (opt) {
-    var phan = opt.value.split(':');
-    var phut = Number(phan[0]) * 60 + Number(phan[1]);
-    opt.disabled = laHomNay && phut <= phutBayGio;
+  var now = new Date();
+  var gioDauTien = null;
+  Array.prototype.forEach.call(oGio.options, function (option) {
+    option.disabled = !!oNgay.value && oNgay.value === ngayHomNay() &&
+      new Date(oNgay.value + 'T' + option.value).getTime() <= now.getTime();
+    if (!option.disabled && gioDauTien === null) gioDauTien = option.value;
   });
-
-  if (oGio.selectedOptions[0].disabled) {
-    var conLai = Array.prototype.filter.call(oGio.options, function (opt) { return !opt.disabled; });
-    if (conLai.length > 0) oGio.value = conLai[0].value;
-  }
+  var dangChon = Array.prototype.filter.call(oGio.options, function (option) {
+    return option.value === oGio.value && !option.disabled;
+  })[0];
+  if (!dangChon && gioDauTien !== null) oGio.value = gioDauTien;
 }
 
 function gioHopLe() {
-  if (oGio.selectedOptions[0].disabled) {
-    alert('Giờ đã chọn đã qua hoặc hôm nay đã hết giờ đặt, vui lòng chọn lại.');
+  if (!oNgay.value || !oGio.value || ngayGioDaChon() <= new Date()) {
+    alert('Giờ đặt bàn phải ở tương lai.');
     return false;
   }
   return true;
 }
 
-oNgay.min = layNgayHomNay();
-oNgay.addEventListener('change', capNhatGio);
+function hienBuoc(so) {
+  buocHienTai = so;
+  cacBuoc.forEach(function (buoc) { buoc.style.display = buoc.id === 'buoc-' + so ? 'block' : 'none'; });
+  cacMucBuoc.forEach(function (muc, i) {
+    muc.className = i + 1 === so ? 'active' : i + 1 < so ? 'done' : '';
+  });
+  if (so === 2) napBan();
+  if (so === 3) taoTomTat();
+}
+
+document.querySelectorAll('[data-sang]').forEach(function (nut) {
+  nut.addEventListener('click', function () {
+    var dich = Number(nut.dataset.sang);
+    if (dich > buocHienTai) {
+      if (buocHienTai === 1 && (!bieuMau.reportValidity() || !gioHopLe())) return;
+      if (buocHienTai === 2 && !banDaChon) return alert('Vui lòng chọn một bàn còn trống.');
+    }
+    hienBuoc(dich);
+  });
+});
+
+function locBan() {
+  var oChon = document.querySelector('.chips button.on');
+  var khuVuc = oChon ? oChon.dataset.kv : 'all';
+  document.querySelectorAll('.pick').forEach(function (nut) {
+    nut.style.display = khuVuc === 'all' || nut.dataset.kv === khuVuc ? '' : 'none';
+  });
+}
+
+document.querySelectorAll('.chips button').forEach(function (nut) {
+  nut.addEventListener('click', function () {
+    document.querySelectorAll('.chips button').forEach(function (n) { n.classList.remove('on'); });
+    nut.classList.add('on');
+    locBan();
+  });
+});
+
+function napBan() {
+  if (!gioHopLe()) return;
+  banDaChon = null;
+  var khoi = document.querySelector('.table-pick');
+  var start = ngayGioDaChon().toISOString();
+  var url = '/api/tables/availability?start=' + encodeURIComponent(start) + '&guests=' + laySoKhach();
+  XacThuc.api(url).then(function (ban) {
+    danhSachBan = ban;
+    khoi.innerHTML = '';
+    ban.forEach(function (muc) {
+      var nut = document.createElement('button');
+      nut.type = 'button';
+      nut.className = 'pick';
+      nut.dataset.ten = muc.name;
+      nut.dataset.kv = muc.area;
+      nut.dataset.cho = muc.capacity;
+      var ten = document.createElement('strong');
+      ten.textContent = muc.name;
+      var chiTiet = document.createElement('span');
+      chiTiet.textContent = muc.capacity + ' chỗ · ' + muc.area;
+      var ghiChu = document.createElement('small');
+      ghiChu.textContent = muc.available ? 'Còn trống' : muc.capacity < laySoKhach() ? 'Không đủ chỗ' : 'Đã có người đặt';
+      nut.disabled = !muc.available;
+      nut.appendChild(ten);
+      nut.appendChild(chiTiet);
+      nut.appendChild(ghiChu);
+      nut.addEventListener('click', function () {
+        khoi.querySelectorAll('.pick').forEach(function (n) { n.classList.remove('on'); });
+        nut.classList.add('on');
+        banDaChon = muc;
+      });
+      khoi.appendChild(nut);
+    });
+    locBan();
+  }).catch(function (loi) { alert(loi.message); });
+}
+
+function taoTomTat() {
+  document.getElementById('tt-khach').textContent =
+    document.getElementById('ho-ten').value + ' · ' + document.getElementById('sdt').value;
+  document.getElementById('tt-gio').textContent =
+    oGio.value + ' ngày ' + oNgay.value + ' · ' + laySoKhach() + ' khách';
+  document.getElementById('tt-ban').textContent =
+    banDaChon ? banDaChon.name + ' · ' + banDaChon.capacity + ' chỗ · ' + banDaChon.area : '';
+  document.getElementById('tt-ghichu').textContent = document.getElementById('ghi-chu').value || 'Không có';
+}
+
+oNgay.min = ngayHomNay();
+oNgay.addEventListener('change', function () { banDaChon = null; capNhatGio(); });
+oGio.addEventListener('change', function () { banDaChon = null; capNhatGio(); });
+document.getElementById('so-khach').addEventListener('change', function () { banDaChon = null; });
 capNhatGio();
+XacThuc.sanSang.then(function () {
+  var toi = XacThuc.layNguoiDung();
+  if (!toi) return;
+  document.getElementById('ho-ten').value = toi.ten || '';
+  document.getElementById('sdt').value = toi.sdt || '';
+});
+
+document.getElementById('nut-xac-nhan').addEventListener('click', function () {
+  if (!bieuMau.reportValidity() || !gioHopLe() || !banDaChon) return;
+  var nut = document.getElementById('nut-xac-nhan');
+  nut.disabled = true;
+  XacThuc.api('/api/reservations', {
+    method: 'POST',
+    body: {
+      tableId: banDaChon.id,
+      startTime: ngayGioDaChon().toISOString(),
+      guestCount: laySoKhach(),
+      customerName: document.getElementById('ho-ten').value.trim(),
+      phone: document.getElementById('sdt').value.trim(),
+      note: document.getElementById('ghi-chu').value.trim()
+    }
+  }).then(function (datBan) {
+    alert('Đã gửi yêu cầu đặt bàn #' + datBan.id + '. Nhà hàng sẽ xác nhận sớm.');
+    location.href = 'don-hang.html';
+  }).catch(function (loi) {
+    nut.disabled = false;
+    alert(loi.message);
+    napBan();
+  });
+});

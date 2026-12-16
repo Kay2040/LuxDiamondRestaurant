@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đặt món | LuxDiamond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/auth.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand">LuxDiamond</a>
+      <button class="menu-toggle" type="button">Menu</button>
+      <nav id="main-nav" class="nav">
+          <a href="../../index.html">Trang chủ</a>
+          <a href="thuc-don.html">Thực đơn</a>
+          <a href="dat-ban.html">Đặt bàn</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="lien-he.html">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="don-mon.html" class="don-link">Đơn món<span class="badge" id="so-mon">0</span></a>
+        <a href="dang-nhap.html" class="btn btn-ghost btn-sm">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Đặt món</p>
+        <h1>Đặt món</h1>
+        <p class="hero-lead">Chọn hình thức, chọn món và xác nhận.</p>
+      </div>
+    </section>
+    <section class="section container narrow stack">
+      <div class="card form-card">
+        <ol class="wizard-steps" id="cac-buoc">
+          <li class="active" data-buoc="1">Đặt món</li>
+          <li data-buoc="2" id="muc-ban">Chọn bàn</li>
+          <li data-buoc="3">Chọn món</li>
+          <li data-buoc="4">Xác nhận</li>
+        </ol>
+
+        <form id="form-dat-mon" class="form-card">
+          <div class="buoc form-card" id="buoc-1">
+            <div class="choice-grid">
+              <button type="button" class="choice on" data-hinh="taicho"><strong>Tại chỗ</strong><span>Ăn tại nhà hàng, chọn bàn trước.</span></button>
+              <button type="button" class="choice" data-hinh="mangdi"><strong>Mang đi</strong><span>Đến nhà hàng nhận món.</span></button>
+              <button type="button" class="choice" data-hinh="giao"><strong>Giao hàng</strong><span>Nhà hàng giao tận nơi.</span></button>
+            </div>
+            <div class="form-grid">
+              <label class="field"><span>Họ và tên</span><input id="dm-ten" required maxlength="100" placeholder="Nguyễn Văn A"></label>
+              <label class="field"><span>Số điện thoại</span><input id="dm-sdt" type="tel" required placeholder="0900000000"></label>
+              <label class="field" id="khoi-diachi" style="display: none;"><span>Địa chỉ giao hàng</span><input id="dm-diachi" minlength="10" maxlength="200" placeholder="Số nhà, đường, phường, quận"></label>
+            </div>
+            <div class="wizard-nav"><span></span><button type="button" class="btn" data-huong="tien">Tiếp tục</button></div>
+          </div>
+          <div class="buoc form-card" id="buoc-2" style="display: none;">
+            <div class="table-pick">
+              <button type="button" class="pick" data-ten="T01">
+                <strong>T01</strong><span>2 chỗ · Trong nhà</span><small>Còn trống</small>
+              </button>
+              <button type="button" class="pick" data-ten="T02">
+                <strong>T02</strong><span>2 chỗ · Trong nhà</span><small>Còn trống</small>
+              </button>
+              <button type="button" class="pick" data-ten="T03" disabled>
+                <strong>T03</strong><span>4 chỗ · Trong nhà</span><small>Đang có khách</small>
+              </button>
+              <button type="button" class="pick" data-ten="T04">
+                <strong>T04</strong><span>4 chỗ · Trong nhà</span><small>Còn trống</small>
+              </button>
+              <button type="button" class="pick" data-ten="T05" disabled>
+                <strong>T05</strong><span>6 chỗ · Trong nhà</span><small>Đang có khách</small>
+              </button>
+              <button type="button" class="pick" data-ten="T06" disabled>
+                <strong>T06</strong><span>4 chỗ · Sân vườn</span><small>Đang có khách</small>
+              </button>
+              <button type="button" class="pick" data-ten="T07">
+                <strong>T07</strong><span>6 chỗ · Sân vườn</span><small>Còn trống</small>
+              </button>
+              <button type="button" class="pick" data-ten="T08">
+                <strong>T08</strong><span>10 chỗ · Phòng riêng</span><small>Còn trống</small>
+              </button>
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn btn-ghost" data-huong="lui">Quay lại</button>
+              <button type="button" class="btn" data-huong="tien">Tiếp tục: chọn món</button>
+            </div>
+          </div>
+          <div class="buoc form-card" id="buoc-3" style="display: none;">
+            <div class="dish-rows">
+            <div>
+              <p class="dish-cat">Khai vị</p>
+              <div class="dish-row" data-ten="Salad Caesar gà nướng" data-gia="135000">
+                <div><strong>Salad Caesar gà nướng</strong><span class="muted"> · 135.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Súp nấm kem truffle" data-gia="125000">
+                <div><strong>Súp nấm kem truffle</strong><span class="muted"> · 125.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Bruschetta cà chua húng quế" data-gia="115000">
+                <div><strong>Bruschetta cà chua húng quế</strong><span class="muted"> · 115.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+            </div>
+            <div>
+              <p class="dish-cat">Món chính</p>
+              <div class="dish-row" data-ten="Bít tết thăn nội sốt tiêu xanh" data-gia="485000">
+                <div><strong>Bít tết thăn nội sốt tiêu xanh</strong><span class="muted"> · 485.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Cá hồi áp chảo sốt bơ chanh" data-gia="395000">
+                <div><strong>Cá hồi áp chảo sốt bơ chanh</strong><span class="muted"> · 395.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Mì Ý hải sản sốt cà chua" data-gia="265000">
+                <div><strong>Mì Ý hải sản sốt cà chua</strong><span class="muted"> · 265.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Sườn heo nướng BBQ" data-gia="345000">
+                <div><strong>Sườn heo nướng BBQ</strong><span class="muted"> · 345.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Gà nướng thảo mộc" data-gia="255000">
+                <div><strong>Gà nướng thảo mộc</strong><span class="muted"> · 255.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+            </div>
+            <div>
+              <p class="dish-cat">Tráng miệng</p>
+              <div class="dish-row" data-ten="Tiramisu cổ điển" data-gia="115000">
+                <div><strong>Tiramisu cổ điển</strong><span class="muted"> · 115.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Panna cotta dâu" data-gia="105000">
+                <div><strong>Panna cotta dâu</strong><span class="muted"> · 105.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Crème brûlée vani" data-gia="110000">
+                <div><strong>Crème brûlée vani</strong><span class="muted"> · 110.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+            </div>
+            <div>
+              <p class="dish-cat">Đồ uống</p>
+              <div class="dish-row" data-ten="Vang đỏ (ly)" data-gia="165000">
+                <div><strong>Vang đỏ (ly)</strong><span class="muted"> · 165.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Limonade bạc hà" data-gia="75000">
+                <div><strong>Limonade bạc hà</strong><span class="muted"> · 75.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+              <div class="dish-row" data-ten="Espresso" data-gia="59000">
+                <div><strong>Espresso</strong><span class="muted"> · 59.000 ₫</span></div>
+                <div class="qty"><button type="button" class="tru" aria-label="Giảm">−</button><span class="so">0</span><button type="button" class="cong" aria-label="Tăng">+</button></div>
+              </div>
+            </div>
+            </div>
+            <p class="dish-total">Tạm tính: <strong class="price" id="tam-tinh">0 ₫</strong></p>
+            <div class="wizard-nav">
+              <button type="button" class="btn btn-ghost" data-huong="lui">Quay lại</button>
+              <button type="button" class="btn" data-huong="tien">Tiếp tục: xác nhận</button>
+            </div>
+          </div>
+          <div class="buoc form-card" id="buoc-4" style="display: none;">
+            <dl class="summary">
+              <dt>Hình thức</dt><dd id="tt-hinh"></dd>
+              <dt>Khách</dt><dd id="tt-khach"></dd>
+              <dt>Nơi nhận</dt><dd id="tt-noi"></dd>
+              <dt>Món</dt><dd id="tt-mon"></dd>
+              <dt>Tạm tính</dt><dd id="tt-tam"></dd>
+              <dt id="tt-nhan-hang">Giảm theo hạng</dt><dd id="tt-giam-hang"></dd>
+              <dt>Giảm theo mã</dt><dd id="tt-giam-ma"></dd>
+              <dt>Tổng cộng</dt><dd><strong class="price price-lg" id="tt-tong"></strong></dd>
+            </dl>
+            <div class="ma-giam-gia">
+              <label class="field"><span>Mã khuyến mãi</span><input id="dm-ma" maxlength="20" placeholder="Ví dụ: LUX10"></label>
+              <button type="button" class="btn btn-ghost" id="nut-ap-ma">Áp dụng</button>
+            </div>
+            <p class="notice" id="thong-bao-ma" style="display: none;"></p>
+            <label class="field"><span>Ghi chú cho bếp</span><textarea id="dm-ghichu" rows="2" maxlength="300" placeholder="Ví dụ: bít tết chín vừa, không hành"></textarea></label>
+            <div class="choice-grid hai">
+              <button type="button" class="choice on" data-tt="Online"><strong>Thanh toán online</strong><span>VNPAY / MoMo (môi trường thử).</span></button>
+              <button type="button" class="choice" data-tt="Direct"><strong>Thanh toán trực tiếp</strong><span>Trả tiền mặt tại nhà hàng hoặc khi nhận món.</span></button>
+            </div>
+            <div class="wizard-nav">
+              <button type="button" class="btn btn-ghost" data-huong="lui">Quay lại</button>
+              <button type="button" class="btn" id="nut-xac-nhan">Xác nhận đặt món</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><p class="brand">LuxDiamond</p><p>Ẩm thực Tây đương đại</p></div>
+      <div><p class="footer-title">Ghé thăm</p><p>Số 1 Đường Mẫu, Quận Trung Tâm</p><p>Mỗi ngày 10:00 – 22:00</p></div>
+      <div><p class="footer-title">Liên hệ</p><p>0900 000 000</p><p>xinchao@luxdiamond.example</p></div>
+    </div>
+    <p class="container copyright">© 2026 LuxDiamond. Đồ án thực tập chuyên ngành.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/uu-dai.js"></script>
+  <script src="../js/dat-mon.js"></script>
+</body>
+</html>

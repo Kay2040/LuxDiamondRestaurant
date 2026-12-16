@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/auth.js"></script>
 </head>
 <body>
 
@@ -37,7 +38,7 @@
     <section class="page-hero">
       <div class="container">
         <p class="eyebrow">Đặt bàn</p>
-        <h1>Giữ chỗ cho bữa tối của ngài</h1>
+        <h1>Giữ chỗ cho bữa tối của quý khách</h1>
         <p class="hero-lead">Chỉ vài bước: nhập thông tin, chọn bàn và xác nhận.</p>
       </div>
     </section>
@@ -93,7 +94,6 @@
                 <option value="9">9 khách</option>
                 <option value="10">10 khách</option>
               </select></label>
-              <label class="field"><span>Email</span><input type="email" placeholder="abc@gmail.com"></label>
             </div>
             <label class="field"><span>Ghi chú</span><textarea id="ghi-chu" rows="3" placeholder="Dịp đặc biệt, dị ứng thực phẩm…"></textarea></label>
             <div class="wizard-nav"><span></span><button type="button" class="btn" data-sang="2">Tiếp tục: chọn bàn</button></div>
@@ -148,20 +148,6 @@
             </div>
           </div>
 
-          
-          <div class="buoc form-card" id="buoc-4" style="display: none;">
-            <dl class="summary">
-              <dt>Khách</dt><dd id="tt-khach"></dd>
-              <dt>Thời gian</dt><dd id="tt-gio"></dd>
-              <dt>Bàn</dt><dd id="tt-ban"></dd>
-              <dt>Món ăn</dt><dd id="tt-mon"></dd>
-              <dt>Ghi chú</dt><dd id="tt-ghichu"></dd>
-            </dl>
-            <div class="wizard-nav">
-              <button type="button" class="btn btn-ghost" data-sang="3">Quay lại</button>
-              <button type="button" class="btn" id="nut-xac-nhan">Xác nhận đặt bàn</button>
-            </div>
-          </div>
         </form>
       </div>
 
@@ -180,7 +166,7 @@
     <div class="container footer-grid">
       <div><p class="brand">LuxDiamond</p><p>Ẩm thực Tây đương đại</p></div>
       <div><p class="footer-title">Ghé thăm</p><p>STU, Phường Chánh Hưng</p><p>Mỗi ngày 10:00 – 22:00</p></div>
-      <div><p class="footer-title">Liên hệ</p><p>0944886356</p><p>khanhvu2040@gmail.com</p><p><a href="../admin/index.html" class="text-link light">Khu quản trị (giao diện mẫu)</a></p></div>
+      <div><p class="footer-title">Liên hệ</p><p>0944886356</p><p>khanhvu2040@gmail.com</p></div>
     </div>
     <p class="container copyright">© 2026 LuxDiamond. Đồ án thực tập chuyên ngành.</p>
   </footer>
