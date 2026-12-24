@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hồ sơ | LuxDiamond</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/auth.js"></script>
+</head>
+<body>
+
+  
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand">LuxDiamond</a>
+      <button class="menu-toggle" type="button">Menu</button>
+      <nav id="main-nav" class="nav">
+          <a href="../../index.html">Trang chủ</a>
+          <a href="thuc-don.html">Thực đơn</a>
+          <a href="dat-ban.html">Đặt bàn</a>
+          <a href="gioi-thieu.html">Giới thiệu</a>
+          <a href="lien-he.html">Liên hệ</a>
+      </nav>
+      <div class="header-actions">
+        <a href="don-mon.html" class="don-link">Đơn món<span class="badge" id="so-mon">0</span></a>
+        <a href="dang-nhap.html" class="btn btn-ghost btn-sm">Đăng nhập</a>
+      </div>
+    </div>
+  </header>
+
+  
+  <main>
+
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Tài khoản</p>
+        <h1>Hồ sơ của quý khách</h1>
+      </div>
+    </section>
+    <section class="section container narrow stack">
+      <div class="profile-head">
+        <div class="avatar" data-nd="chu">N</div>
+        <div><h2 data-nd="ten">Nguyễn Minh Anh</h2><a href="don-hang.html" class="text-link">Xem lịch sử đơn món và đặt bàn</a></div>
+      </div>
+      <form id="form-ho-so" class="card form-card">
+        <h3>Thông tin cá nhân</h3>
+        <div class="form-grid">
+          <label class="field"><span>Họ và tên</span><input id="hs-ten" data-nd="ten-o" required></label>
+          <label class="field"><span>Email</span><input id="hs-email" data-nd="email" readonly></label>
+          <label class="field"><span>Số điện thoại</span><input id="hs-sdt" data-nd="sdt" type="tel"></label>
+          <label class="field"><span>Địa chỉ</span><input id="hs-diachi" maxlength="200" placeholder="Chưa cập nhật"></label>
+        </div>
+        <p id="hs-thong-bao" class="notice" style="display: none;"></p>
+        <button class="btn" type="submit">Lưu thay đổi</button>
+      </form>
+      <section class="card form-card">
+        <h3>Hạng thành viên</h3>
+        <p id="hang-ten">Đang tải...</p>
+        <p>Chi tiêu tích lũy: <strong id="hang-chi-tieu"></strong></p>
+        <div style="height: 8px; overflow: hidden; border-radius: 8px; background: #e8e4dc;">
+          <div id="hang-thanh" style="height: 100%; width: 0; background: #b9975b;"></div>
+        </div>
+        <p class="muted" id="hang-chi-tiet"></p>
+      </section>
+      <form id="form-mat-khau" class="card form-card">
+        <h3>Đổi mật khẩu</h3>
+        <div class="form-grid">
+          <label class="field"><span>Mật khẩu hiện tại</span><input id="mk-cu" type="password"></label>
+          <span></span>
+          <label class="field"><span>Mật khẩu mới</span><input id="mk-moi" type="password"></label>
+          <label class="field"><span>Nhập lại mật khẩu mới</span><input id="mk-moi2" type="password"></label>
+        </div>
+        <p id="mk-thong-bao" class="notice" style="display: none;"></p>
+        <button class="btn" type="submit">Cập nhật mật khẩu</button>
+      </form>
+      <div id="khu-xoa-tai-khoan" class="card form-card">
+        <h3>Xóa tài khoản</h3>
+        <p>Thao tác này không thể hoàn tác.</p>
+        <button id="xoa-tai-khoan" class="btn btn-ghost" type="button">Xóa tài khoản</button>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><p class="brand">LuxDiamond</p><p>Ẩm thực Tây đương đại</p></div>
+      <div><p class="footer-title">Ghé thăm</p><p>STU, Phường Chánh Hưng</p><p>Mỗi ngày 10:00 – 22:00</p></div>
+      <div><p class="footer-title">Liên hệ</p><p>0944886356</p><p>khanhvu2040@gmail.com</p></div>
+    </div>
+    <p class="container copyright">© 2026 LuxDiamond. Đồ án thực tập chuyên ngành.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/uu-dai.js"></script>
+  <script src="../js/ho-so.js"></script>
+  <script src="../js/hang-thanh-vien.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Món ăn | Quản trị LuxDiamond</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=contact-badge-20261217">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/auth.js?v=contact-badge-20261217"></script>
+</head>
+<body>
+<div class="admin">
+
+  
+  <aside class="admin-side">
+    <a href="index.html" class="brand">LuxDiamond</a>
+    <p class="admin-role">Khu quản trị</p>
+    <nav>
+        <a href="index.html">Tổng quan</a>
+        <a href="don-hang.html">Đơn hàng</a>
+        <a href="dat-ban.html">Đặt bàn</a>
+        <a href="ban.html">Quản lý bàn</a>
+        <a href="mon-an.html" class="active">Món ăn</a>
+        <a href="danh-muc.html">Danh mục</a>
+        <a href="khach-hang.html">Khách hàng</a>
+        <a href="nhan-vien.html">Nhân viên</a>
+        <a href="doanh-thu.html">Doanh thu</a>
+        <a href="lien-he.html">Tin liên hệ</a>
+    </nav>
+    <a href="../../index.html" class="admin-back">← Về website khách hàng</a>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-top">
+      <button class="menu-toggle" type="button">Menu</button>
+      <span class="admin-user">Quản trị viên</span>
+    </header>
+
+    <div class="admin-content">
+      <section class="admin-section">
+        <div class="admin-head">
+          <div><h1>Món ăn</h1><p>Thêm, sửa và ẩn món trong thực đơn.</p></div>
+        </div>
+
+        <p id="ma-chua-nap" class="notice" style="display: none;">Hãy mở trang Thực đơn một lần để nạp dữ liệu món ăn ban đầu.</p>
+        <div id="ma-noi-dung">
+          <div class="admin-head">
+            <input id="ma-tim" class="search" type="search" placeholder="Tìm món">
+          </div>
+          <p id="ma-loi" class="notice error" style="display: none;"></p>
+          <form id="form-mon" class="panel form-card">
+            <h3 id="ma-tieu-de">Thêm món mới</h3>
+            <div class="form-grid">
+              <label class="field"><span>Tên món</span><input id="ma-ten" maxlength="150" required></label>
+              <label class="field"><span>Danh mục</span><select id="ma-danhmuc" required></select></label>
+              <label class="field"><span>Giá (VNĐ)</span><input id="ma-gia" type="number" min="1" max="100000000" step="1" required></label>
+              <label class="field"><span>Ảnh (đường dẫn)</span><input id="ma-anh" maxlength="300" placeholder="../images/ten-mon.jpg"></label>
+            </div>
+            <label class="field"><span>Mô tả</span><textarea id="ma-mota" rows="3" maxlength="500"></textarea></label>
+            <div class="check-row">
+              <label><input id="ma-conban" type="checkbox" checked> Đang bán</label>
+              <label><input id="ma-noibat" type="checkbox"> Món nổi bật</label>
+            </div>
+            <div class="row-actions">
+              <button id="ma-luu" class="btn" type="submit">Thêm món</button>
+              <button id="ma-huy" class="btn btn-ghost" type="button" style="display: none;">Hủy</button>
+            </div>
+          </form>
+          <div id="bang-mon" class="table-wrap"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/du-lieu.js"></script>
+<script src="../js/quan-tri-mon-an.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khuyến mãi và hạng thành viên | Quản trị LuxDiamond</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=contact-badge-20261217">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/auth.js?v=contact-badge-20261217"></script>
+</head>
+<body>
+<div class="admin">
+  <aside class="admin-side">
+    <a href="index.html" class="brand">LuxDiamond</a>
+    <p class="admin-role">Khu quản trị</p>
+    <nav>
+        <a href="index.html">Tổng quan</a>
+        <a href="don-hang.html" class="active">Đơn hàng</a>
+        <a href="dat-ban.html">Đặt bàn</a>
+        <a href="ban.html">Quản lý bàn</a>
+        <a href="mon-an.html">Món ăn</a>
+        <a href="danh-muc.html">Danh mục</a>
+        <a href="khach-hang.html">Khách hàng</a>
+        <a href="nhan-vien.html">Phân quyền</a>
+        <a href="khuyen-mai.html" class="active">Khuyến mãi</a>
+        <a href="doanh-thu.html">Doanh thu</a>
+        <a href="lien-he.html">Tin liên hệ</a>
+    </nav>
+    <a href="../../index.html" class="admin-back">← Về website khách hàng</a>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-top">
+      <button class="menu-toggle" type="button">Menu</button>
+      <span class="admin-user">Quản trị viên</span>
+    </header>
+
+    <div class="admin-content">
+      <section class="admin-section">
+        <div class="admin-head">
+          <div><h1>Khuyến mãi và hạng thành viên</h1><p>Tạo mã giảm giá và cấu hình mức chi tiêu cho từng hạng.</p></div>
+        </div>
+
+        <div class="panel">
+          <h3>Thêm mã khuyến mãi</h3>
+          <form id="form-km" class="form-card" novalidate>
+            <p class="notice error" id="km-loi" style="display: none;"></p>
+            <div class="form-grid">
+              <label class="field"><span>Mã</span><input id="km-ma" maxlength="20" placeholder="Ví dụ: LUX15"></label>
+              <label class="field"><span>Giảm (%)</span><input id="km-phantram" type="number" step="1" placeholder="0 đến 100"></label>
+              <label class="field"><span>Từ ngày</span><input id="km-batdau" type="date"></label>
+              <label class="field"><span>Đến ngày</span><input id="km-ketthuc" type="date"></label>
+            </div>
+            <button class="btn" type="submit">Thêm mã</button>
+          </form>
+        </div>
+
+        <div id="bang-km"></div>
+
+        <div class="panel">
+          <h3>Hạng thành viên</h3>
+          <p class="muted">Hạng tính theo tổng chi tiêu của các đơn đã hoàn thành. Ưu đãi (%) được trừ vào mỗi đơn món.</p>
+          <p class="notice" id="hang-thong-bao" style="display: none;"></p>
+          <div id="bang-hang"></div>
+          <button class="btn" type="button" id="luu-hang" style="margin-top: 1rem;">Lưu cấu hình hạng</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/du-lieu.js"></script>
+<script src="../js/uu-dai.js"></script>
+<script src="../js/quan-tri-khuyen-mai.js"></script>
+</body>
+</html>

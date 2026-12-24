@@ -28,6 +28,19 @@ Website nhà hàng dùng giao diện HTML/CSS/JavaScript, backend ASP.NET Core .
 3. Kiểm tra kết nối database tại `http://localhost:5000/api/health.
 4. Để tắt website, quay lại cửa sổ PowerShell đang chạy backend và nhấn `Ctrl+C`.
 
+## Deploy lên Render bằng Docker
+
+1. Đẩy mã nguồn lên GitHub, sau đó trên Render chọn **New > Web Service** và kết nối repository.
+2. Chọn runtime **Docker**, Dockerfile tại `./Dockerfile`, Docker context là thư mục gốc repository, rồi tạo service.
+3. Trong **Environment** của service, thêm:
+   - `ConnectionStrings__Default`: connection string MySQL được cấp trong trang quản lý database, theo mẫu `Server=<host>;Port=3306;Database=<database>;User=<user>;Password=<password>;CharSet=utf8mb4;`.
+   - `Jwt__Key`: chuỗi bí mật ngẫu nhiên riêng, tối thiểu 32 ký tự.
+   - `ASPNETCORE_ENVIRONMENT`: `Production`.
+4. Chỉ giữ database trên ByetHost nếu dịch vụ cho phép kết nối MySQL từ máy chủ bên ngoài. Tên host, database, user và mật khẩu phải lấy từ trang quản lý MySQL; không dùng thông tin tài khoản FTP.
+5. Sau khi deploy, mở `https://<ten-service>.onrender.com/api/health` để kiểm tra API và kết nối database.
+
+Render Free có thể đưa service vào trạng thái ngủ khi không có truy cập; yêu cầu đầu tiên sau đó có thể mất thời gian để khởi động. Không dùng cấu hình free cho dịch vụ cần luôn sẵn sàng.
+
 
 Tài khoản dùng thử:
 

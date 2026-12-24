@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin liên hệ | Quản trị LuxDiamond</title>
+  <link rel="stylesheet" href="../css/style.css?v=contact-badge-20261217">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/auth.js?v=contact-badge-20261217"></script>
+</head>
+<body>
+<div class="admin">
+  <aside class="admin-side">
+    <a href="index.html" class="brand">LuxDiamond</a>
+    <p class="admin-role">Khu quản trị</p>
+    <nav>
+      <a href="index.html">Tổng quan</a>
+      <a href="don-hang.html">Đơn hàng</a>
+      <a href="dat-ban.html">Đặt bàn</a>
+      <a href="ban.html">Quản lý bàn</a>
+      <a href="mon-an.html">Món ăn</a>
+      <a href="danh-muc.html">Danh mục</a>
+      <a href="khach-hang.html">Khách hàng</a>
+      <a href="nhan-vien.html">Nhân viên</a>
+      <a href="doanh-thu.html">Doanh thu</a>
+      <a href="lien-he.html" class="active">Tin liên hệ</a>
+    </nav>
+    <a href="../../index.html" class="admin-back">← Về website khách hàng</a>
+  </aside>
+  <div class="admin-main">
+    <header class="admin-top">
+      <button class="menu-toggle" type="button">Menu</button>
+      <span class="admin-user">Nhân viên</span>
+    </header>
+    <div class="admin-content">
+      <section class="admin-section">
+        <div class="admin-head">
+          <div><h1>Tin liên hệ</h1><p>Tin nhắn từ biểu mẫu Liên hệ của khách hàng.</p></div>
+        </div>
+        <p id="contact-inbox-status" class="notice" role="status">Đang tải tin nhắn...</p>
+        <div id="contact-message-list" class="stack"></div>
+      </section>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script src="../js/quan-tri-lien-he.js"></script>
+</body>
+</html>
