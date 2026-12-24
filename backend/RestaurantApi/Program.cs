@@ -4,15 +4,23 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.IdentityModel.Tokens;
+using Pomelo.EntityFrameworkCore.MySql.Infrastructure;
 using RestaurantApi.Data;
 using RestaurantApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ===== Cơ sở dữ liệu MySQL (xem bằng phpMyAdmin) =====
-var connectionString = builder.Configuration.GetConnectionString("Default")!;
+// ===== Ưu tiên DATABASE_URL (EthioDeploy) -> ConnectionStrings:Default =====
+var connectionString = ResolveMySqlConnectionString(builder.Configuration);
+if (string.IsNullOrWhiteSpace(connectionString))
+    throw new InvalidOperationException("Thiếu cấu hình kết nối MySQL (DATABASE_URL hoặc ConnectionStrings:Default).");
+
+var serverVersion = new MySqlServerVersion(new Version(8, 0, 36));
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseMySql(connectionString, serverVersion, mySql =>
+    {
+        mySql.EnableRetryOnFailure(maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorNumbersToAdd: null);
+    }));
 
 builder.Services.AddScoped<TokenService>();
 
@@ -32,7 +40,10 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 // ===== Đăng nhập: JWT lưu trong cookie HttpOnly =====
-var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("Thiếu Jwt:Key trong appsettings.json");
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey))
+    throw new InvalidOperationException("Thiếu Jwt:Key trong cấu hình hoặc Environment Variables.");
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -70,18 +81,28 @@ var homePage = File.Exists(Path.Combine(builder.Environment.WebRootPath ?? "", "
     ? Path.Combine(builder.Environment.WebRootPath!, "index.html")
     : Path.Combine(repoRoot, "index.html");
 
-// ===== Tạo bảng nếu chưa có và nạp dữ liệu mẫu =====
+// ===== Khởi tạo DB có retry nhẹ, không làm sập health check nếu DB đang thức dậy =====
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    await db.Database.EnsureCreatedAsync();
-    await ExtendedSchemaInitializer.EnsureAsync(db);
-    var coCotDiaChi = await db.Database.SqlQueryRaw<int>(
-        "SELECT COUNT(*) AS Value FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Users' AND column_name = 'Address'")
-        .SingleAsync();
-    if (coCotDiaChi == 0)
-        await db.Database.ExecuteSqlRawAsync("ALTER TABLE `Users` ADD COLUMN `Address` varchar(200) NULL");
-    await DataSeeder.SeedAsync(db);
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+    try
+    {
+        await db.Database.EnsureCreatedAsync();
+        await ExtendedSchemaInitializer.EnsureAsync(db);
+
+        var coCotDiaChi = await db.Database.SqlQueryRaw<int>(
+            "SELECT COUNT(*) AS Value FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Users' AND column_name = 'Address'")
+            .SingleAsync();
+        if (coCotDiaChi == 0)
+            await db.Database.ExecuteSqlRawAsync("ALTER TABLE `Users` ADD COLUMN `Address` varchar(200) NULL");
+
+        await DataSeeder.SeedAsync(db);
+    }
+    catch (Exception ex)
+    {
+        logger.LogWarning(ex, "Không thể khởi tạo/seed DB ngay lúc startup; app vẫn khởi động để qua health check.");
+    }
 }
 
 if (app.Environment.IsDevelopment())
@@ -105,15 +126,22 @@ if (Directory.Exists(frontendRoot))
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/api/health", async (AppDbContext db) => new
+app.MapGet("/api/health", async (AppDbContext db) =>
 {
-    status = "ok",
-    users = await db.Users.CountAsync(),
-    categories = await db.Categories.CountAsync(),
-    menuItems = await db.MenuItems.CountAsync(),
-    tables = await db.DiningTables.CountAsync(),
-    promotions = await db.Promotions.CountAsync(),
-    tiers = await db.MemberTiers.CountAsync()
+    var canConnect = await db.Database.CanConnectAsync();
+    if (!canConnect)
+        return Results.Ok(new { status = "degraded", db = "unreachable" });
+
+    return Results.Ok(new
+    {
+        status = "ok",
+        users = await db.Users.CountAsync(),
+        categories = await db.Categories.CountAsync(),
+        menuItems = await db.MenuItems.CountAsync(),
+        tables = await db.DiningTables.CountAsync(),
+        promotions = await db.Promotions.CountAsync(),
+        tiers = await db.MemberTiers.CountAsync()
+    });
 });
 
 app.MapGet("/", async (HttpContext context) =>
@@ -129,3 +157,19 @@ app.MapGet("/index.html", async (HttpContext context) =>
 
 app.MapControllers();
 app.Run();
+
+static string? ResolveMySqlConnectionString(IConfiguration configuration)
+{
+    var envUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+    if (!string.IsNullOrWhiteSpace(envUrl) && Uri.TryCreate(envUrl, UriKind.Absolute, out var uri))
+    {
+        var userInfo = uri.UserInfo.Split(':', 2);
+        var user = Uri.UnescapeDataString(userInfo[0]);
+        var pass = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : "";
+        var dbName = uri.AbsolutePath.TrimStart('/');
+        var port = uri.Port > 0 ? uri.Port : 3306;
+        return $"Server={uri.Host};Port={port};Database={dbName};Uid={user};Pwd={pass};CharSet=utf8mb4;";
+    }
+
+    return configuration.GetConnectionString("Default");
+}
