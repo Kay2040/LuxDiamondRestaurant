@@ -83,7 +83,10 @@ public class CatalogController : ControllerBase
             .Select(m => new
             {
                 m.Id, m.CategoryId, CategoryName = m.Category!.Name, m.Name, m.Description,
-                m.Price, m.ImageUrl, m.IsAvailable, m.IsFeatured
+                m.Price, m.ImageUrl, m.IsAvailable, m.IsFeatured,
+                AverageRating = _db.MenuReviews.Where(r => r.MenuItemId == m.Id)
+                    .Average(r => (double?)r.Rating) ?? 0,
+                ReviewCount = _db.MenuReviews.Count(r => r.MenuItemId == m.Id)
             })
             .ToListAsync();
         return Ok(list);

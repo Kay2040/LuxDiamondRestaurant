@@ -81,11 +81,11 @@ function napBan() {
   if (!gioHopLe()) return;
   banDaChon = null;
   var khoi = document.querySelector('.table-pick');
+  khoi.innerHTML = '';
   var start = ngayGioDaChon().toISOString();
   var url = '/api/tables/availability?start=' + encodeURIComponent(start) + '&guests=' + laySoKhach();
   XacThuc.api(url).then(function (ban) {
     danhSachBan = ban;
-    khoi.innerHTML = '';
     ban.forEach(function (muc) {
       var nut = document.createElement('button');
       nut.type = 'button';
@@ -98,7 +98,9 @@ function napBan() {
       var chiTiet = document.createElement('span');
       chiTiet.textContent = muc.capacity + ' chỗ · ' + muc.area;
       var ghiChu = document.createElement('small');
-      ghiChu.textContent = muc.available ? 'Còn trống' : muc.capacity < laySoKhach() ? 'Không đủ chỗ' : 'Đã có người đặt';
+      ghiChu.textContent = muc.available ? 'Còn trống' :
+        muc.capacity < laySoKhach() ? 'Không đủ chỗ' :
+          muc.status === 'Occupied' ? 'Đang phục vụ' : 'Đã có người đặt';
       nut.disabled = !muc.available;
       nut.appendChild(ten);
       nut.appendChild(chiTiet);
@@ -111,7 +113,10 @@ function napBan() {
       khoi.appendChild(nut);
     });
     locBan();
-  }).catch(function (loi) { alert(loi.message); });
+  }).catch(function (loi) {
+    khoi.textContent = 'Không thể tải danh sách bàn: ' + loi.message;
+    alert(loi.message);
+  });
 }
 
 function taoTomTat() {

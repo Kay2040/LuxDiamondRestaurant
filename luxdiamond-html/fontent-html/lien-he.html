@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=2">
   <script src="../js/auth.js"></script>
 </head>
 <body>
@@ -49,13 +49,22 @@
             <div class="card info-card"><p class="footer-title">Điện thoại</p><p>0944886356</p></div>
             <div class="card info-card"><p class="footer-title">Email</p><p>khanhvu2040@gmail.com</p></div>
         </div>
-        <div class="map-box">Bản đồ sẽ hiển thị tại đây</div>
+        <div class="map-box">
+          <iframe
+            src="https://www.google.com/maps?q=10.7379972,106.6778321&output=embed"
+            title="Bản đồ Trường Đại học Công nghệ Sài Gòn"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
+        </div>
       </div>
-      <form id="form-lien-he" class="card form-card">
+      <form id="form-lien-he" class="card form-card" action="/api/contact-messages" method="post">
         <h3>Gửi tin nhắn</h3>
-        <label class="field"><span>Họ và tên</span><input name="name" required></label>
-        <label class="field"><span>Email</span><input name="email" type="email" required></label>
-        <label class="field"><span>Nội dung</span><textarea name="message" rows="5" required></textarea></label>
+        <p id="form-lien-he-status" class="notice" role="status" hidden></p>
+        <label class="field"><span>Họ và tên</span><input name="name" maxlength="100" required></label>
+        <label class="field"><span>Email</span><input name="email" type="email" maxlength="150" required></label>
+        <label class="field"><span>Nội dung</span><textarea name="message" rows="5" maxlength="2000" required></textarea></label>
         <button class="btn" type="submit">Gửi</button>
       </form>
     </section>
@@ -71,6 +80,6 @@
     <p class="container copyright">© 2026 LuxDiamond. Đồ án thực tập chuyên ngành.</p>
   </footer>
 
-  <script src="../js/main.js"></script>
+  <script src="../js/main.js?v=3"></script>
 </body>
 </html>

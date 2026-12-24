@@ -1,0 +1,7 @@
+@baseUrl = http://localhost:5000
+@accessToken = replace-with-access-token
+
+### Get a simulated payment QR
+GET {{baseUrl}}/api/orders/demo-payment-qr
+Cookie: access_token={{accessToken}}
+Accept: application/json

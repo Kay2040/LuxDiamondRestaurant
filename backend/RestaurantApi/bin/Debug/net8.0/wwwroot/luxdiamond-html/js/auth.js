@@ -10,7 +10,8 @@ var XacThuc = (function () {
     'khach-hang.html': ['Admin'],
     'nhan-vien.html': ['Admin'],
     'khuyen-mai.html': ['Admin'],
-    'doanh-thu.html': ['Admin']
+    'doanh-thu.html': ['Admin'],
+    'lien-he.html': ['Staff', 'Admin']
   };
   var TRANG_CAN_DANG_NHAP = ['dat-ban.html', 'dat-mon.html', 'don-hang.html', 'ho-so.html'];
   var nguoiDung = null;
@@ -25,6 +26,7 @@ var XacThuc = (function () {
       method: tuyChon.method || 'GET',
       credentials: 'same-origin',
       headers: headers,
+      cache: tuyChon.cache,
       body: tuyChon.body === undefined ? undefined : JSON.stringify(tuyChon.body)
     }).then(function (phanHoi) {
       if (phanHoi.status === 204) return null;
@@ -145,6 +147,34 @@ var XacThuc = (function () {
 
   function capNhatKhuQuanTri() {
     var vaiTro = nguoiDung ? nguoiDung.vaiTro : '';
+    var navQuanTri = document.querySelector('.admin-side nav');
+    var lienKetTinLienHe = navQuanTri && navQuanTri.querySelector('a[href="lien-he.html"]');
+    if (navQuanTri && !lienKetTinLienHe) {
+      lienKetTinLienHe = taoNut('a', '', 'Tin liên hệ', 'lien-he.html');
+      navQuanTri.appendChild(lienKetTinLienHe);
+    }
+    if (lienKetTinLienHe) {
+      var huyHieuTinMoi = lienKetTinLienHe.querySelector('.contact-notification-count');
+      if (!huyHieuTinMoi) {
+        huyHieuTinMoi = document.createElement('span');
+        huyHieuTinMoi.className = 'contact-notification-count';
+        lienKetTinLienHe.appendChild(huyHieuTinMoi);
+      }
+      function capNhatSoTinChuaDoc() {
+        goiApi('/api/contact-messages/unread-count', { cache: 'no-store' }).then(function (ketQua) {
+          huyHieuTinMoi.textContent = '(' + ketQua.count + ')';
+          huyHieuTinMoi.hidden = ketQua.count === 0;
+          huyHieuTinMoi.title = ketQua.count + ' tin liên hệ chưa đọc';
+        }).catch(function (loi) {
+          huyHieuTinMoi.textContent = '(!)';
+          huyHieuTinMoi.hidden = false;
+          huyHieuTinMoi.title = 'Không thể cập nhật số tin liên hệ: ' + loi.message;
+          console.error('Không thể tải số tin liên hệ chưa đọc.', loi);
+        });
+      }
+      capNhatSoTinChuaDoc();
+      window.setInterval(capNhatSoTinChuaDoc, 30000);
+    }
     document.querySelectorAll('.admin-side nav a').forEach(function (a) {
       if (!duocPhep(a.getAttribute('href'), vaiTro)) a.style.display = 'none';
     });

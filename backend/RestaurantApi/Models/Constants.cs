@@ -56,6 +56,6 @@ public static class PaymentStates
 
 public static class PaymentMethods
 {
-    public const string Online = "Online";         // VNPAY/MoMo (môi trường thử)
+    public const string Online = "Online";         // mô phỏng nội bộ, không kết nối cổng thanh toán
     public const string Direct = "Direct";         // Trực tiếp
 }

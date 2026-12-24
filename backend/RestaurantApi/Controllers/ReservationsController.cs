@@ -44,6 +44,8 @@ public class ReservationsController : ControllerBase
 
         var table = await _db.DiningTables.FindAsync(dto.TableId);
         if (table == null) return NotFound(new { message = "Không tìm thấy bàn." });
+        if (table.Status == TableStatus.Occupied)
+            return Conflict(new { message = "Bàn đang phục vụ. Vui lòng chọn bàn khác." });
         if (table.Capacity < dto.GuestCount)
             return BadRequest(new { message = $"Bàn {table.Name} chỉ có {table.Capacity} chỗ." });
 

@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/auth.js"></script>
+  <link rel="stylesheet" href="../css/style.css?v=checkout-qr-20261217">
+  <script src="../js/auth.js?v=checkout-qr-20261217"></script>
 </head>
 <body>
   <header class="site-header">
@@ -187,9 +187,13 @@
             <p class="notice" id="thong-bao-ma" style="display: none;"></p>
             <label class="field"><span>Ghi chú cho bếp</span><textarea id="dm-ghichu" rows="2" maxlength="300" placeholder="Ví dụ: bít tết chín vừa, không hành"></textarea></label>
             <div class="choice-grid hai">
-              <button type="button" class="choice on" data-tt="Online"><strong>Thanh toán online</strong><span>VNPAY / MoMo (môi trường thử).</span></button>
+              <button type="button" class="choice on" data-tt="Online"><strong>Thanh toán QR mô phỏng</strong><span>Hiển thị mã QR thử nghiệm; không kết nối ngân hàng, không phát sinh giao dịch.</span></button>
               <button type="button" class="choice" data-tt="Direct"><strong>Thanh toán trực tiếp</strong><span>Trả tiền mặt tại nhà hàng hoặc khi nhận món.</span></button>
             </div>
+            <section id="khoi-qr-thanh-toan" class="demo-payment-qr" hidden aria-live="polite">
+              <img id="qr-thanh-toan" alt="Mã QR thanh toán mô phỏng, không dùng để chuyển tiền">
+              <p id="qr-thanh-toan-trang-thai" class="muted" role="status">Đang tạo mã QR thử nghiệm...</p>
+            </section>
             <div class="wizard-nav">
               <button type="button" class="btn btn-ghost" data-huong="lui">Quay lại</button>
               <button type="button" class="btn" id="nut-xac-nhan">Xác nhận đặt món</button>
@@ -204,13 +208,13 @@
     <div class="container footer-grid">
       <div><p class="brand">LuxDiamond</p><p>Ẩm thực Tây đương đại</p></div>
       <div><p class="footer-title">Ghé thăm</p><p>Số 1 Đường Mẫu, Quận Trung Tâm</p><p>Mỗi ngày 10:00 – 22:00</p></div>
-      <div><p class="footer-title">Liên hệ</p><p>0900 000 000</p><p>xinchao@luxdiamond.example</p></div>
+      <div><p class="footer-title">Liên hệ</p><p>0900 000 000</p><p>xinchao@luxdiamond.com</p></div>
     </div>
     <p class="container copyright">© 2026 LuxDiamond. Đồ án thực tập chuyên ngành.</p>
   </footer>
 
   <script src="../js/main.js"></script>
   <script src="../js/uu-dai.js"></script>
-  <script src="../js/dat-mon.js"></script>
+  <script src="../js/dat-mon.js?v=checkout-qr-20261217"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-CREATE DATABASE IF NOT EXISTS `luxdiamond`
+CREATE DATABASE IF NOT EXISTS `b11_43768114_LuxDiamond`
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
-USE `luxdiamond`;
+USE `b11_43768114_LuxDiamond`;
 
 CREATE TABLE IF NOT EXISTS `Users` (
     `Id` int NOT NULL AUTO_INCREMENT,
@@ -17,6 +17,18 @@ CREATE TABLE IF NOT EXISTS `Users` (
     `CreatedAt` datetime(6) NOT NULL,
     PRIMARY KEY (`Id`),
     UNIQUE KEY `IX_Users_Email` (`Email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `ContactMessages` (
+    `Id` int NOT NULL AUTO_INCREMENT,
+    `Name` varchar(100) NOT NULL,
+    `Email` varchar(150) NOT NULL,
+    `Message` varchar(2000) NOT NULL,
+    `CreatedAt` datetime(6) NOT NULL,
+    `IsRead` tinyint(1) NOT NULL,
+    `ReadAt` datetime(6) NULL,
+    PRIMARY KEY (`Id`),
+    KEY `IX_ContactMessages_IsRead_CreatedAt` (`IsRead`, `CreatedAt`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `Categories` (
@@ -141,4 +153,24 @@ CREATE TABLE IF NOT EXISTS `OrderItems` (
     CONSTRAINT `FK_OrderItems_MenuItems_MenuItemId`
         FOREIGN KEY (`MenuItemId`) REFERENCES `MenuItems` (`Id`)
         ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `MenuReviews` (
+    `Id` int NOT NULL AUTO_INCREMENT,
+    `UserId` int NOT NULL,
+    `OrderId` int NOT NULL,
+    `MenuItemId` int NOT NULL,
+    `Rating` int NOT NULL,
+    `Comment` varchar(500) NULL,
+    `CreatedAt` datetime(6) NOT NULL,
+    PRIMARY KEY (`Id`),
+    UNIQUE KEY `IX_MenuReviews_UserId_OrderId_MenuItemId` (`UserId`, `OrderId`, `MenuItemId`),
+    KEY `IX_MenuReviews_OrderId` (`OrderId`),
+    KEY `IX_MenuReviews_MenuItemId` (`MenuItemId`),
+    CONSTRAINT `FK_MenuReviews_Users_UserId`
+        FOREIGN KEY (`UserId`) REFERENCES `Users` (`Id`) ON DELETE RESTRICT,
+    CONSTRAINT `FK_MenuReviews_Orders_OrderId`
+        FOREIGN KEY (`OrderId`) REFERENCES `Orders` (`Id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_MenuReviews_MenuItems_MenuItemId`
+        FOREIGN KEY (`MenuItemId`) REFERENCES `MenuItems` (`Id`) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

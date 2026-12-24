@@ -7,6 +7,7 @@ var thuTu = ['1', '2', '3', '4'];
 var buocHienTai = '1';
 var banDaChon = null;
 var phuongThucThanhToan = 'Online';
+var maYeuCauQr = 0;
 var maDangDung = null;
 var hangThanhVien = null;
 var dangGuiDon = false;
@@ -31,7 +32,33 @@ function hienBuoc(id) {
   });
   if (id === '2') napBan();
   if (id === '3') veMon();
-  if (id === '4') taoTomTat();
+  if (id === '4') {
+    taoTomTat();
+    capNhatQrThanhToan();
+  }
+}
+
+function capNhatQrThanhToan() {
+  var khoiQr = document.getElementById('khoi-qr-thanh-toan');
+  if (!khoiQr) return;
+  khoiQr.hidden = phuongThucThanhToan !== 'Online';
+  var yeuCau = ++maYeuCauQr;
+  if (khoiQr.hidden) return;
+
+  var hinhQr = document.getElementById('qr-thanh-toan');
+  var trangThaiQr = document.getElementById('qr-thanh-toan-trang-thai');
+  hinhQr.removeAttribute('src');
+  trangThaiQr.className = 'muted';
+  trangThaiQr.textContent = 'Đang tạo mã QR thử nghiệm...';
+  XacThuc.api('/api/orders/demo-payment-qr', { cache: 'no-store' }).then(function (ketQua) {
+    if (yeuCau !== maYeuCauQr || phuongThucThanhToan !== 'Online') return;
+    hinhQr.src = ketQua.qrCode;
+    trangThaiQr.textContent = 'Mã QR mô phỏng ngẫu nhiên; quét mã không chuyển tiền và không xác nhận thanh toán.';
+  }).catch(function (loi) {
+    if (yeuCau !== maYeuCauQr) return;
+    trangThaiQr.className = 'notice error';
+    trangThaiQr.textContent = 'Không thể tạo mã QR: ' + loi.message;
+  });
 }
 
 function kiemTraBuoc() {
@@ -210,6 +237,7 @@ document.querySelectorAll('.choice[data-tt]').forEach(function (nut) {
     document.querySelectorAll('.choice[data-tt]').forEach(function (n) { n.classList.remove('on'); });
     nut.classList.add('on');
     phuongThucThanhToan = nut.dataset.tt;
+    capNhatQrThanhToan();
   });
 });
 
@@ -264,7 +292,9 @@ document.getElementById('nut-xac-nhan').addEventListener('click', function () {
   }).then(function (don) {
     luuDon([]);
     capNhatSoMon();
-    alert('Đã gửi đơn #' + don.id + '. Nhà hàng sẽ xác nhận sớm.');
+    alert(phuongThucThanhToan === 'Online'
+      ? 'Đã tạo đơn #' + don.id + '. Vào lịch sử đơn để hoàn tất thanh toán mô phỏng; không phát sinh giao dịch thật.'
+      : 'Đã gửi đơn #' + don.id + '. Nhà hàng sẽ xác nhận sớm.');
     location.href = 'don-hang.html';
   }).catch(function (loi) {
     dangGuiDon = false;

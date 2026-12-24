@@ -1,4 +1,5 @@
 using RestaurantApi.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace RestaurantApi.Data;
 
@@ -11,10 +12,12 @@ public static class DataSeeder
         if (!db.Users.Any())
         {
             db.Users.AddRange(
-                NewUser("Quản trị viên", "admin@luxdiamond.example", "0900000001", "Admin@123", Roles.Admin),
-                NewUser("Nhân viên phục vụ", "staff@luxdiamond.example", "0900000002", "Staff@123", Roles.Staff),
-                NewUser("Khách hàng mẫu", "khach@luxdiamond.example", "0900000003", "Khach@123", Roles.Customer));
+                NewUser("Quản trị viên", "admin@luxdiamond.com", "0900000001", "Admin@123", Roles.Admin),
+                NewUser("Nhân viên phục vụ", "staff@luxdiamond.com", "0900000002", "Staff@123", Roles.Staff),
+                NewUser("Khách hàng mẫu", "khach@luxdiamond.com", "0900000003", "Khach@123", Roles.Customer));
         }
+
+        await CapNhatEmailTaiKhoanMauAsync(db);
 
         // ===== Thực đơn =====
         if (!db.Categories.Any())
@@ -70,7 +73,57 @@ public static class DataSeeder
             db.Promotions.Add(new Promotion { Code = "LUX10", Percent = 10, StartDate = homNay, EndDate = homNay.AddYears(1), IsActive = true });
         }
 
+        // Gan duong dan anh cho du lieu mau con thieu ImageUrl.
+        var tatCaMon = await db.MenuItems.ToListAsync();
+        foreach (var mon in tatCaMon)
+        {
+            var duongDanAnh = HinhAnhMon(mon.Name);
+            if (duongDanAnh != null) mon.ImageUrl = duongDanAnh;
+        }
+
         await db.SaveChangesAsync();
+    }
+
+    private static string? HinhAnhMon(string name) => name switch
+    {
+        "Salad Caesar gà nướng" => "/luxdiamond-html/images/Salad.jpg",
+        "Súp nấm kem truffle" => "/luxdiamond-html/images/Soup.jpg",
+        "Bruschetta cà chua húng quế" => "/luxdiamond-html/images/Bruschetta.jpg",
+        "Bít tết thăn nội sốt tiêu xanh" => "/luxdiamond-html/images/Steak.jpg",
+        "Cá hồi áp chảo sốt bơ chanh" => "/luxdiamond-html/images/Salmon.jpg",
+        "Mì Ý hải sản sốt cà chua" => "/luxdiamond-html/images/Pasta.jpg",
+        "Sườn heo nướng BBQ" => "/luxdiamond-html/images/BBQ.jpg",
+        "Risotto nấm porcini" => "/luxdiamond-html/images/Risotto.jpg",
+        "Gà nướng thảo mộc" => "/luxdiamond-html/images/Chicken.jpg",
+        "Tiramisu cổ điển" => "/luxdiamond-html/images/Tiramisu.jpg",
+        "Panna cotta dâu" => "/luxdiamond-html/images/Panacota.jpg",
+        "Crème brûlée vani" => "/luxdiamond-html/images/Creme.jpg",
+        "Vang đỏ (ly)" => "/luxdiamond-html/images/Vang.jpg",
+        "Limonade bạc hà" => "/luxdiamond-html/images/Lemon.jpg",
+        "Espresso" => "/luxdiamond-html/images/Vang.jpg",
+        _ => null
+    };
+
+    private static async Task CapNhatEmailTaiKhoanMauAsync(AppDbContext db)
+    {
+        var emails = new[]
+        {
+            ("admin@luxdiamond.example", "admin@luxdiamond.com"),
+            ("staff@luxdiamond.example", "staff@luxdiamond.com"),
+            ("khach@luxdiamond.example", "khach@luxdiamond.com")
+        };
+
+        foreach (var (emailCu, emailMoi) in emails)
+        {
+            var userCu = await db.Users.FirstOrDefaultAsync(u => u.Email == emailCu);
+            if (userCu == null) continue;
+
+            var emailMoiDaTonTai = await db.Users.AnyAsync(u => u.Email == emailMoi);
+            if (emailMoiDaTonTai)
+                throw new InvalidOperationException($"Không thể đổi email mẫu '{emailCu}' vì '{emailMoi}' đã tồn tại.");
+
+            userCu.Email = emailMoi;
+        }
     }
 
     private static User NewUser(string name, string email, string phone, string password, string role) => new()

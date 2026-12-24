@@ -75,6 +75,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     await db.Database.EnsureCreatedAsync();
+    await ExtendedSchemaInitializer.EnsureAsync(db);
     var coCotDiaChi = await db.Database.SqlQueryRaw<int>(
         "SELECT COUNT(*) AS Value FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'Users' AND column_name = 'Address'")
         .SingleAsync();

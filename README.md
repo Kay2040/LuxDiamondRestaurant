@@ -2,34 +2,44 @@
 
 Website nhà hàng dùng giao diện HTML/CSS/JavaScript, backend ASP.NET Core .NET 8 và MySQL/MariaDB.
 
-## Chạy trên máy phát triển
+## Khởi động trên máy Windows
 
-1. Khởi động MySQL bằng XAMPP hoặc một máy chủ MySQL/MariaDB.
-2. Mở phpMyAdmin, chọn tab **Import**, tải lên và chạy tệp [`database/luxdiamond.sql`](database/luxdiamond.sql) để tạo database cùng các bảng.
-3. Trong `backend/RestaurantApi/appsettings.json`, cấu hình `ConnectionStrings:Default` và một `Jwt:Key` riêng (tối thiểu 32 ký tự). Không commit thông tin kết nối hoặc khóa bí mật.
-4. Từ thư mục gốc repo, chạy:
+### Chuẩn bị lần đầu
+
+1. Cài [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) và XAMPP (hoặc MySQL/MariaDB).
+2. Mở XAMPP Control Panel và bấm **Start** ở dòng **MySQL**.
+3. Mở phpMyAdmin tại `http://localhost/phpmyadmin`, chọn **Import**, rồi chọn [`database/luxdiamond.sql`](database/luxdiamond.sql) để tạo database và các bảng.
+4. Mở `backend/RestaurantApi/appsettings.json`, kiểm tra `ConnectionStrings:Default` trỏ tới MySQL đang chạy và đặt `Jwt:Key` thành chuỗi bí mật riêng, tối thiểu 32 ký tự. Không đưa thông tin kết nối hoặc khóa bí mật lên GitHub.
+5. Mở terminal PowerShell tại thư mục gốc dự án và cài dependencies:
 
    ```powershell
    dotnet restore backend\RestaurantApi\RestaurantApi.csproj
+   ```
+
+### Chạy website
+
+1. Trong PowerShell tại thư mục gốc dự án, chạy backend:
+
+   ```powershell
    dotnet run --project backend\RestaurantApi\RestaurantApi.csproj
    ```
 
-5. Mở `http://localhost:5000/`. Backend phục vụ cả website và API cùng nguồn; kiểm tra kết nối database tại `http://localhost:5000/api/health`.
+2. Đợi thông báo ứng dụng đang lắng nghe tại `http://localhost:5000`, rồi mở địa chỉ đó trong trình duyệt.
+3. Kiểm tra kết nối database tại `http://localhost:5000/api/health.
+4. Để tắt website, quay lại cửa sổ PowerShell đang chạy backend và nhấn `Ctrl+C`.
 
-Backend tự tạo bảng và dữ liệu dùng thử khi database trống. Tài khoản mẫu:
 
-- Quản trị viên: `admin@luxdiamond.example` / `Admin@123`
-- Nhân viên: `staff@luxdiamond.example` / `Staff@123`
-- Khách hàng: `khach@luxdiamond.example` / `Khach@123`
+Tài khoản dùng thử:
+
+- Quản trị viên: `admin@luxdiamond.com` / `Admin@123`
+- Nhân viên: `staff@luxdiamond.com` / `Staff@123`
+- Khách hàng: `khach@luxdiamond.com` / `Khach@123`
 - Mã giảm giá: `LUX10`
 
-Đổi thông tin mẫu trước khi đưa website lên môi trường công khai.
 
 ## Nơi lưu dữ liệu
 
-- Tài khoản, hồ sơ, món ăn, danh mục, bàn, đặt bàn, đơn hàng, mã khuyến mãi và hạng thành viên được lưu trong MySQL.
+- Tài khoản, hồ sơ, món ăn, danh mục, bàn, đặt bàn, đơn hàng, đánh giá món, tin liên hệ, mã khuyến mãi và hạng thành viên được lưu trong MySQL.
 - Phiên đăng nhập dùng cookie `HttpOnly`; mật khẩu được băm ở backend.
 - Giỏ món tạm thời được lưu trong `localStorage` của trình duyệt; sau khi gửi đơn, đơn được lưu trong MySQL.
-- GitHub chỉ lưu mã nguồn, không tự lưu dữ liệu MySQL. Khi triển khai, cần host backend và database; người dùng từ các thiết bị khác nhau phải truy cập cùng website/backend.
-
-Frontend nguồn ở `luxdiamond-html/`; build/publish backend đưa giao diện vào `wwwroot`.
+- Thanh toán online là mô phỏng nội bộ, không kết nối VNPAY/MoMo và không phát sinh giao dịch thật.

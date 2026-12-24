@@ -33,6 +33,11 @@ function taoTheMon(mon) {
   nhan.textContent = mon.categoryName;
   var ten = document.createElement('h3');
   ten.textContent = mon.name;
+  var danhGia = document.createElement('p');
+  danhGia.className = 'dish-rating';
+  danhGia.textContent = Number(mon.reviewCount) > 0
+    ? '★ ' + Number(mon.averageRating).toFixed(1) + ' · ' + mon.reviewCount + ' đánh giá'
+    : 'Chưa có đánh giá';
   var moTa = document.createElement('p');
   moTa.className = 'dish-desc';
   moTa.textContent = mon.description || '';
@@ -63,6 +68,7 @@ function taoTheMon(mon) {
   }
   than.appendChild(nhan);
   than.appendChild(ten);
+  than.appendChild(danhGia);
   than.appendChild(moTa);
   than.appendChild(chan);
   the.appendChild(than);

@@ -62,7 +62,8 @@ function ve() {
       noiNhan || '—',
       soMon,
       Number(don.total).toLocaleString('vi-VN') + ' ₫',
-      don.paymentStatus === 'Paid' ? 'Đã thanh toán' : 'Chưa thanh toán'
+      (don.paymentMethod === 'Online' ? 'Online (mô phỏng)' : 'Trực tiếp') + ' · ' +
+        (don.paymentStatus === 'Paid' ? 'Đã thanh toán' : 'Chưa thanh toán')
     ];
     values.forEach(function (value) {
       var td = document.createElement('td');

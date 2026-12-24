@@ -17,6 +17,8 @@ public class AppDbContext : DbContext
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
     public DbSet<Promotion> Promotions => Set<Promotion>();
     public DbSet<MemberTier> MemberTiers => Set<MemberTier>();
+    public DbSet<MenuReview> MenuReviews => Set<MenuReview>();
+    public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -102,6 +104,23 @@ public class AppDbContext : DbContext
                 .HasForeignKey(x => x.OrderId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.MenuItem).WithMany()
                 .HasForeignKey(x => x.MenuItemId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<MenuReview>(e =>
+        {
+            e.HasIndex(x => new { x.UserId, x.OrderId, x.MenuItemId }).IsUnique();
+            e.Property(x => x.Comment).HasMaxLength(500);
+            e.HasOne(x => x.User).WithMany().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Restrict);
+            e.HasOne(x => x.Order).WithMany().HasForeignKey(x => x.OrderId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.MenuItem).WithMany().HasForeignKey(x => x.MenuItemId).OnDelete(DeleteBehavior.Restrict);
+        });
+
+        b.Entity<ContactMessage>(e =>
+        {
+            e.HasIndex(x => new { x.IsRead, x.CreatedAt });
+            e.Property(x => x.Name).HasMaxLength(100).IsRequired();
+            e.Property(x => x.Email).HasMaxLength(150).IsRequired();
+            e.Property(x => x.Message).HasMaxLength(2000).IsRequired();
         });
 
         // ===== Khuyến mãi và hạng thành viên =====

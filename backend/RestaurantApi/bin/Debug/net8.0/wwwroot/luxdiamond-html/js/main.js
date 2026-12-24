@@ -15,12 +15,26 @@ document.querySelectorAll('#form-lien-he').forEach(function (bieuMau) {
   bieuMau.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!bieuMau.reportValidity()) return;
-    var ten = bieuMau.querySelector('[name="name"]').value.trim();
-    var email = bieuMau.querySelector('[name="email"]').value.trim();
-    var noiDung = bieuMau.querySelector('[name="message"]').value.trim();
-    var subject = encodeURIComponent('Tin nhắn từ ' + ten);
-    var body = encodeURIComponent('Họ tên: ' + ten + '\nEmail: ' + email + '\n\n' + noiDung);
-    location.href = 'mailto:khanhvu2040@gmail.com?subject=' + subject + '&body=' + body;
+    var thongBao = document.getElementById('form-lien-he-status');
+    var nutGui = bieuMau.querySelector('button[type="submit"]');
+    nutGui.disabled = true;
+    thongBao.hidden = false;
+    thongBao.className = 'notice';
+    thongBao.textContent = 'Đang gửi tin nhắn...';
+    XacThuc.api('/api/contact-messages', {
+      method: 'POST',
+      body: {
+        name: bieuMau.querySelector('[name="name"]').value.trim(),
+        email: bieuMau.querySelector('[name="email"]').value.trim(),
+        message: bieuMau.querySelector('[name="message"]').value.trim()
+      }
+    }).then(function (ketQua) {
+      thongBao.textContent = ketQua.message;
+      bieuMau.reset();
+    }).catch(function (loi) {
+      thongBao.className = 'notice error';
+      thongBao.textContent = loi.message;
+    }).finally(function () { nutGui.disabled = false; });
   });
 });
 function thongBaoLoi(o, noiDung) {

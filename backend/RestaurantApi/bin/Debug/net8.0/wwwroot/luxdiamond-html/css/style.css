@@ -867,6 +867,29 @@ img {
   color: var(--muted);
 }
 
+.contact-notification-count {
+  margin-left: .25rem;
+  color: #c62828;
+  font-size: .9em;
+  font-weight: 700;
+}
+
+.contact-notification-count[hidden] {
+  display: none;
+}
+
+.contact-message-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.contact-message-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .order-card header,
 .order-card footer {
   display: flex;
@@ -874,6 +897,26 @@ img {
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+.demo-payment-qr {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.demo-payment-qr[hidden] {
+  display: none;
+}
+
+.demo-payment-qr img {
+  width: 180px;
+  height: 180px;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  background: #fff;
 }
 
 .order-items {
@@ -890,6 +933,41 @@ img {
   gap: 1rem;
   padding: .2rem 0;
   font-size: .92rem;
+}
+
+.dish-rating {
+  margin: .25rem 0;
+  color: #80621f;
+  font-size: .88rem;
+}
+
+.order-items li.review-order-item {
+  display: block;
+  padding: .6rem 0;
+}
+
+.order-item-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.review-entry {
+  margin-top: .35rem;
+}
+
+.review-form {
+  display: grid;
+  grid-template-columns: minmax(100px, 150px) 1fr auto;
+  align-items: end;
+  gap: .6rem;
+  margin-top: .5rem;
+}
+
+@media (max-width: 700px) {
+  .review-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 .stepper {
@@ -954,13 +1032,17 @@ img {
 }
 
 .gallery-tile {
-  display: flex;
-  align-items: end;
-  aspect-ratio: 3 / 4;
-  padding: 1rem;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  margin: 0;
   border-radius: var(--radius);
-  color: rgba(255,255,255,.85);
-  font: 600 1.2rem var(--serif);
+}
+
+.gallery-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .contact-grid {
@@ -974,13 +1056,16 @@ img {
 }
 
 .map-box {
-  display: grid;
-  place-items: center;
-  min-height: 220px;
-  background: repeating-linear-gradient(45deg, #f1ead9, #f1ead9 12px, #f7f2e8 12px, #f7f2e8 24px);
-  border: 1px dashed var(--gold);
+  overflow: hidden;
   border-radius: var(--radius);
-  color: var(--muted);
+}
+
+.map-box iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
 }
 
 

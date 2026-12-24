@@ -32,7 +32,11 @@ public class TablesController : ControllerBase
             .ToListAsync();
         var daDat = luotDat.Where(r => r.EndTime > batDau).Select(r => r.TableId).ToHashSet();
 
-        return Ok(danhSach.Select(t => new { t.Id, t.Name, t.Capacity, t.Area, available = t.Capacity >= guests && !daDat.Contains(t.Id) }));
+        return Ok(danhSach.Select(t => new
+        {
+            t.Id, t.Name, t.Capacity, t.Area, t.Status,
+            available = t.Capacity >= guests && t.Status != TableStatus.Occupied && !daDat.Contains(t.Id)
+        }));
     }
 
     // ===== Quản lý bàn (nhân viên, quản trị viên) =====

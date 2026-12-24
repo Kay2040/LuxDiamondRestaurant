@@ -171,6 +171,30 @@ public class CreateOrderDto
     public List<OrderItemDto> Items { get; set; } = new();
 }
 
+public class MenuReviewSaveDto
+{
+    [Range(1, 5, ErrorMessage = "Điểm đánh giá phải từ 1 đến 5 sao.")]
+    public int Rating { get; set; }
+
+    [StringLength(500, ErrorMessage = "Đánh giá tối đa 500 ký tự.")]
+    public string? Comment { get; set; }
+}
+
+public class ContactMessageCreateDto
+{
+    [Required(ErrorMessage = "Vui lòng nhập họ tên."), StringLength(100)]
+    public string Name { get; set; } = "";
+
+    [Required(ErrorMessage = "Vui lòng nhập email."), EmailAddress(ErrorMessage = "Email không đúng định dạng."), StringLength(150)]
+    public string Email { get; set; } = "";
+
+    [Required(ErrorMessage = "Vui lòng nhập nội dung."), StringLength(2000, MinimumLength = 5)]
+    public string Message { get; set; } = "";
+}
+
+/// <summary>Contains a QR image for simulated checkout; it does not initiate a payment.</summary>
+public sealed record DemoPaymentQrDto(string QrCode);
+
 // ===== Khuyến mãi và hạng thành viên =====
 public class PromotionSaveDto
 {

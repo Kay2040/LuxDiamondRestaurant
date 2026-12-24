@@ -11,6 +11,7 @@ var NHAN_TRANG_THAI = {
 };
 var BUOC_DON = ['Pending', 'Confirmed', 'Preparing', 'Served', 'Completed'];
 var NHAN_BUOC = ['Chờ xác nhận', 'Đã xác nhận', 'Đang chế biến', 'Đã phục vụ', 'Hoàn thành'];
+var danhGiaTheoDon = {};
 
 function dinhDangTien(so) { return Number(so).toLocaleString('vi-VN') + ' ₫'; }
 function dinhDangGio(chuoi) {
@@ -32,12 +33,99 @@ function nut(chu, hanhDong) {
   o.addEventListener('click', hanhDong);
   return o;
 }
+function taoQrMoPhong(maQr) {
+  var khuVuc = document.createElement('section');
+  khuVuc.className = 'demo-payment-qr';
+  var hinh = document.createElement('img');
+  hinh.alt = 'Mã QR thanh toán mô phỏng, không dùng để chuyển tiền';
+  hinh.src = maQr;
+  var thongTin = document.createElement('div');
+  var tieuDe = document.createElement('strong');
+  tieuDe.textContent = 'Mã QR thanh toán mô phỏng';
+  var ghiChu = document.createElement('p');
+  ghiChu.className = 'muted';
+  ghiChu.textContent = 'Mã ngẫu nhiên để thử nghiệm. Quét mã không chuyển tiền và không xác nhận thanh toán.';
+  hinh.addEventListener('error', function () {
+    ghiChu.textContent = 'Không thể hiển thị mã QR cho đơn này. Vui lòng tải lại trang.';
+    ghiChu.className = 'notice error';
+  });
+  thongTin.appendChild(tieuDe);
+  thongTin.appendChild(ghiChu);
+  khuVuc.appendChild(hinh);
+  khuVuc.appendChild(thongTin);
+  return khuVuc;
+}
 function hienTrong(o, chu) {
   o.innerHTML = '';
   var p = document.createElement('p');
   p.className = 'notice';
   p.textContent = chu;
   o.appendChild(p);
+}
+
+function veKhuDanhGia(don, mon, dong) {
+  if (don.status !== 'Completed') return;
+  dong.classList.add('review-order-item');
+  var khuVuc = document.createElement('div');
+  khuVuc.className = 'review-entry';
+  var danhGia = (danhGiaTheoDon[don.id] || []).filter(function (r) {
+    return r.menuItemId === mon.menuItemId;
+  })[0];
+  if (danhGia) {
+    var daDanhGia = document.createElement('p');
+    daDanhGia.className = 'dish-rating';
+    daDanhGia.textContent = 'Bạn đã đánh giá: ' + '★'.repeat(danhGia.rating) + ' (' + danhGia.rating + '/5)';
+    khuVuc.appendChild(daDanhGia);
+    if (danhGia.comment) {
+      var nhanXet = document.createElement('p');
+      nhanXet.className = 'muted';
+      nhanXet.textContent = danhGia.comment;
+      khuVuc.appendChild(nhanXet);
+    }
+  } else {
+    var nutDanhGia = nut('Đánh giá món', function () {
+      nutDanhGia.remove();
+      var form = document.createElement('form');
+      form.className = 'review-form';
+      var nhanDiem = document.createElement('label');
+      nhanDiem.className = 'field';
+      nhanDiem.textContent = 'Điểm đánh giá';
+      var diem = document.createElement('select');
+      diem.required = true;
+      [5, 4, 3, 2, 1].forEach(function (giaTri) {
+        diem.appendChild(new Option(giaTri + ' sao', String(giaTri)));
+      });
+      nhanDiem.appendChild(diem);
+      var nhanBinhLuan = document.createElement('label');
+      nhanBinhLuan.className = 'field';
+      nhanBinhLuan.textContent = 'Nhận xét (không bắt buộc)';
+      var binhLuan = document.createElement('textarea');
+      binhLuan.maxLength = 500;
+      binhLuan.rows = 2;
+      nhanBinhLuan.appendChild(binhLuan);
+      var nutGui = document.createElement('button');
+      nutGui.type = 'submit';
+      nutGui.className = 'btn btn-sm';
+      nutGui.textContent = 'Gửi đánh giá';
+      form.appendChild(nhanDiem);
+      form.appendChild(nhanBinhLuan);
+      form.appendChild(nutGui);
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        nutGui.disabled = true;
+        XacThuc.api('/api/reviews/orders/' + don.id + '/menu-items/' + mon.menuItemId, {
+          method: 'POST',
+          body: { rating: Number(diem.value), comment: binhLuan.value.trim() || null }
+        }).then(taiDuLieu).catch(function (loi) {
+          alert(loi.message);
+          nutGui.disabled = false;
+        });
+      });
+      khuVuc.appendChild(form);
+    });
+    khuVuc.appendChild(nutDanhGia);
+  }
+  dong.appendChild(khuVuc);
 }
 
 function veDatBan(danhSach) {
@@ -130,8 +218,12 @@ function veDonMon(danhSach) {
       ten.textContent = item.quantity + ' × ' + item.name;
       var gia = document.createElement('span');
       gia.textContent = dinhDangTien(item.unitPrice * item.quantity);
-      li.appendChild(ten);
-      li.appendChild(gia);
+      var thongTinMon = document.createElement('div');
+      thongTinMon.className = 'order-item-summary';
+      thongTinMon.appendChild(ten);
+      thongTinMon.appendChild(gia);
+      li.appendChild(thongTinMon);
+      veKhuDanhGia(don, item, li);
       items.appendChild(li);
     });
     the.appendChild(items);
@@ -145,6 +237,8 @@ function veDonMon(danhSach) {
     var thanhToan = document.createElement('span');
     thanhToan.className = 'muted';
     thanhToan.textContent = (don.paymentMethod === 'Online' ? 'Thanh toán online' : 'Thanh toán trực tiếp') +
+      ' · ' + (don.paymentStatus === 'Paid' ? 'Đã thanh toán' : 'Chưa thanh toán') +
+      (don.paymentMethod === 'Online' ? ' · mô phỏng, không phát sinh giao dịch thật' : '') +
       (don.promoCode ? ' · mã ' + don.promoCode : '');
     var tong = document.createElement('strong');
     tong.className = 'price price-lg';
@@ -153,14 +247,24 @@ function veDonMon(danhSach) {
     footer.appendChild(tong);
     the.appendChild(footer);
 
-    if (don.status === 'Pending') {
-      var actions = document.createElement('div');
-      actions.className = 'row-actions';
+    var actions = document.createElement('div');
+    actions.className = 'row-actions';
+    if (don.paymentMethod === 'Online' && don.paymentStatus !== 'Paid' && don.status !== 'Cancelled') {
+      if (don.demoPaymentQr) the.appendChild(taoQrMoPhong(don.demoPaymentQr));
+      actions.appendChild(nut('Mô phỏng thanh toán thành công', function () {
+        if (!confirm('Xác nhận mô phỏng thanh toán cho đơn #' + don.id + '? Không có giao dịch tiền thật.')) return;
+        XacThuc.api('/api/orders/' + don.id + '/simulate-payment', { method: 'POST' })
+          .then(taiDuLieu).catch(function (loi) { alert(loi.message); });
+      }));
+    }
+    if (don.status === 'Pending' && don.paymentStatus !== 'Paid') {
       actions.appendChild(nut('Hủy đơn', function () {
         if (!confirm('Hủy đơn món #' + don.id + '?')) return;
         XacThuc.api('/api/orders/' + don.id + '/cancel', { method: 'PATCH' })
           .then(taiDuLieu).catch(function (loi) { alert(loi.message); });
       }));
+    }
+    if (actions.childNodes.length) {
       the.appendChild(actions);
     }
     oDonMon.appendChild(the);
@@ -173,8 +277,17 @@ function taiDuLieu() {
     XacThuc.api('/api/reservations/mine'),
     XacThuc.api('/api/orders/mine')
   ]).then(function (ketQua) {
-    veDatBan(ketQua[0]);
-    veDonMon(ketQua[1]);
+    var cacDon = ketQua[1];
+    return Promise.all(cacDon.map(function (don) {
+      return don.status === 'Completed'
+        ? XacThuc.api('/api/reviews/mine?orderId=' + don.id)
+        : Promise.resolve([]);
+    })).then(function (cacDanhGia) {
+      danhGiaTheoDon = {};
+      cacDon.forEach(function (don, index) { danhGiaTheoDon[don.id] = cacDanhGia[index]; });
+      veDatBan(ketQua[0]);
+      veDonMon(cacDon);
+    });
   }).catch(function (loi) {
     hienTrong(oDatBan, loi.message);
     hienTrong(oDonMon, loi.message);
